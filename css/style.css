@@ -472,3 +472,6 @@ a.btn:hover { background: var(--accent-soft); }
   .zero { padding: 4px 14px 14px; }
   .ln-notes td:first-child { width: 42%; }
 }
+.zflow { overflow-x: auto; margin: 8px 0 12px; }
+.zflow svg.diagram { max-width: 100%; height: auto; }
+.ln-notes th { background: var(--code-bg); }

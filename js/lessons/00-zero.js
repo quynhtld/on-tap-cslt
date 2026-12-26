@@ -167,7 +167,7 @@ p = &y;
 cout << x << " " << y;`, '5\n7\n7 101', 'Sau <code>p = &amp;y</code>, mọi thao tác <code>*p</code> đều tác động lên y, còn x giữ nguyên 7.')}
 
 <h3>4. Hai ký hiệu, mỗi cái hai nghĩa: dễ nhầm nhất</h3>
-<table>
+<table class="t">
 <tr><th>Viết ở đâu</th><th><code>*</code></th><th><code>&amp;</code></th></tr>
 <tr><td>Trong <b>khai báo</b> (có tên kiểu đứng trước)</td><td>${K`int* p;`} khai báo p là con trỏ</td><td>${K`int& r = x;`} khai báo r là <b>tham chiếu</b>, một tên khác của x (không phải con trỏ)</td></tr>
 <tr><td>Trong <b>biểu thức</b></td><td>${K`*p`} đi theo mũi tên (giải tham chiếu)</td><td>${K`&x`} lấy địa chỉ của x</td></tr>
@@ -319,7 +319,7 @@ ${lineNotes([
 ])}
 
 <h3>4. Ba cách đọc, dùng khi nào</h3>
-<table>
+<table class="t">
 <tr><th>Cách</th><th>Đọc được</th><th>Dùng khi</th></tr>
 <tr><td>${K`fin >> x`}</td><td>Một "từ" hoặc một số, dừng ở khoảng trắng</td><td>Dữ liệu cách nhau bởi khoảng trắng, không có tên chứa dấu cách</td></tr>
 <tr><td>${K`getline(fin, s)`}</td><td>Cả dòng tới trước '\n'</td><td>Tên có dấu cách ("Nguyen Van A"), hoặc cần tự tách dòng</td></tr>
@@ -517,7 +517,7 @@ ZERO.stackqueue = () => zero('stackqueue', R`
 <li><b>Queue (hàng đợi)</b> giống hàng người mua vé: người mới đứng vào <b>cuối hàng</b>, người được phục vụ là người <b>đầu hàng</b>. Vào trước ra trước: <b>FIFO</b> (First In, First Out). Trong đời thật có hàng đợi máy in, xử lý yêu cầu theo thứ tự.</li>
 </ul>
 <p>Điểm mấu chốt: stack và queue <b>không phải cấu trúc mới</b>. Chúng chỉ là một mảng hoặc một DSLK, bị <b>giới hạn</b> chỉ được thao tác ở đúng một hai vị trí. Giới hạn đó giúp code đơn giản và đúng ý đồ.</p>
-<table>
+<table class="t">
 <tr><th></th><th>Thêm vào</th><th>Lấy ra</th><th>Xem không lấy</th><th>Kiểm tra</th></tr>
 <tr><td>Stack</td><td>push (lên đỉnh)</td><td>pop (từ đỉnh)</td><td>top / peek</td><td>isEmpty</td></tr>
 <tr><td>Queue</td><td>enqueue (vào cuối)</td><td>dequeue (từ đầu)</td><td>front</td><td>isEmpty</td></tr>
@@ -569,4 +569,440 @@ ${mcq('Stack rỗng, thực hiện: push 1, push 2, push 3, pop, push 4, pop, po
 ${mcq('Queue rỗng: enqueue A, enqueue B, dequeue, enqueue C, dequeue. Phần tử nào còn lại trong hàng?',
   ['A', 'B', 'C', 'Hàng rỗng'], 2,
   'A, B vào; A ra (đến trước); C vào, hàng còn B C; B ra; còn lại C.')}
+`);
+
+/* ------------------------------ LƯU ĐỒ ------------------------------ */
+const ZERO_FLOW_SPEC = {
+  w: 470, h: 340,
+  nodes: [
+    { id: 's', type: 'term', x: 180, y: 26, w: 120, h: 36, text: 'Bắt đầu' },
+    { id: 'in', type: 'io', x: 180, y: 92, w: 160, text: 'Nhập a, b' },
+    { id: 'd', type: 'dec', x: 180, y: 174, w: 160, h: 62, text: 'a > b ?' },
+    { id: 'oa', type: 'io', x: 380, y: 174, w: 140, text: 'Xuất a' },
+    { id: 'ob', type: 'io', x: 180, y: 258, w: 140, text: 'Xuất b' },
+    { id: 'e', type: 'term', x: 380, y: 310, w: 120, h: 36, text: 'Kết thúc' },
+  ],
+  edges: [
+    { pts: ['s.b', 'in.t'] },
+    { pts: ['in.b', 'd.t'] },
+    { pts: ['d.r', 'oa.l'], label: 'Đúng', lx: 266, ly: 166 },
+    { pts: ['d.b', 'ob.t'], label: 'Sai', lx: 188, ly: 222 },
+    { pts: ['oa.b', 'e.t'] },
+    { pts: ['ob.b', [180, 310], 'e.l'] },
+  ],
+};
+ZERO.flowchart = () => zero('flowchart', R`
+<h3>1. Thuật toán là gì</h3>
+<p>Thuật toán là một <b>dãy bước rõ ràng, hữu hạn</b> để giải một bài toán, giống công thức nấu ăn: mỗi bước làm gì, theo thứ tự nào, khi nào thì dừng. <b>Lưu đồ</b> là cách vẽ thuật toán bằng hình, để người đọc thấy ngay luồng chạy mà chưa cần biết code.</p>
+
+<h3>2. Năm loại khối, mỗi khối một việc</h3>
+<table class="t">
+<tr><th>Khối</th><th>Hình</th><th>Dùng cho</th><th>Ví dụ chữ bên trong</th></tr>
+<tr><td>Bắt đầu / Kết thúc</td><td>Hình oval (bo tròn)</td><td>Điểm vào và điểm ra, mỗi lưu đồ có đúng 1 Bắt đầu</td><td>Bắt đầu</td></tr>
+<tr><td>Nhập / Xuất</td><td>Hình bình hành</td><td>Đọc dữ liệu vào, in kết quả</td><td>Nhập n · Xuất tong</td></tr>
+<tr><td>Xử lý</td><td>Hình chữ nhật</td><td>Gán, tính toán</td><td>tong = tong + i</td></tr>
+<tr><td>Điều kiện</td><td>Hình thoi</td><td>Câu hỏi Đúng/Sai, <b>luôn có 2 mũi tên ra</b> ghi rõ Đúng và Sai</td><td>i &lt;= n ?</td></tr>
+<tr><td>Luồng</td><td>Mũi tên</td><td>Bước tiếp theo là khối nào</td><td></td></tr>
+</table>
+
+<h3>3. Lưu đồ nhỏ nhất: in số lớn hơn trong hai số</h3>
+<div class="zflow">${V.flow(ZERO_FLOW_SPEC)}</div>
+<p>Đọc lưu đồ như đi đường: bắt đầu từ oval "Bắt đầu" và đi theo mũi tên. Tới hình thoi thì trả lời câu hỏi, rồi đi theo nhánh tương ứng. Thử với a = 3, b = 8: hỏi "3 &gt; 8 ?" được Sai, nên đi xuống và xuất 8. Cùng thuật toán đó viết bằng C++:</p>
+${C`
+int a, b;
+cin >> a >> b;                // khối Nhập
+if (a > b) cout << a;         // hình thoi + nhánh Đúng
+else cout << b;               // nhánh Sai
+`}
+
+<h3>4. Vòng lặp trong lưu đồ</h3>
+<p>Lưu đồ không có chữ "for" hay "while". Vòng lặp được vẽ bằng một <b>hình thoi</b> cộng một <b>mũi tên quay ngược lên</b> trên hình thoi đó: nhánh Đúng đi vào thân vòng lặp, chạy xong thì quay lại hỏi tiếp; nhánh Sai thoát ra ngoài. Mục "Mẫu cho if / while / do-while / for" bên dưới có hình cho từng loại.</p>
+
+<h3>5. Quy tắc khi vẽ trong bài thi</h3>
+${steps([
+  'Viết các bước bằng lời trước (gạch đầu dòng), xong mới đổi từng bước thành khối.',
+  'Mỗi khối một việc ngắn gọn. Biến dùng tên giống code (n, i, tong) để người chấm dễ đối chiếu.',
+  'Mọi hình thoi phải ghi nhãn <b>Đúng / Sai</b> trên 2 mũi tên ra.',
+  'Mọi nhánh cuối cùng đều phải dẫn tới "Kết thúc". Không để mũi tên nào bỏ lửng.',
+  'Tự "chạy" lưu đồ với một bộ dữ liệu nhỏ để kiểm tra trước khi nộp.',
+])}
+${mcq('Lệnh <code>tong = tong + i</code> được vẽ bằng khối nào?', ['Hình bình hành', 'Hình chữ nhật', 'Hình thoi', 'Hình oval'], 1,
+  'Gán / tính toán là khối <b>xử lý</b> (chữ nhật). Hình bình hành chỉ dành cho nhập/xuất.')}
+`);
+
+/* ------------------------------ KIỂU DỮ LIỆU, BIỂU THỨC ------------------------------ */
+ZERO.basics = () => zero('basics', R`
+<h3>1. Chương trình là một danh sách lệnh</h3>
+<p>Máy tính chạy các lệnh trong ${K`main()`} <b>lần lượt từ trên xuống</b>, mỗi lệnh kết thúc bằng dấu ${K`;`}. Muốn nhớ một giá trị để dùng về sau, ta cất nó vào một <b>biến</b>.</p>
+
+<h3>2. Hình dung: biến là một chiếc hộp có tên và có loại</h3>
+<ul>
+<li><b>Tên</b> để gọi hộp: ${K`tuoi`}, ${K`diemTB`}.</li>
+<li><b>Kiểu</b> quyết định hộp chứa được gì và to bao nhiêu: ${K`int`} số nguyên (4 byte), ${K`double`} số thực, ${K`char`} một ký tự, ${K`bool`} đúng/sai, ${K`string`} một đoạn chữ.</li>
+<li>Bỏ số thực vào hộp int thì <b>phần lẻ bị cắt mất</b> (không làm tròn): ${K`int x = 3.9;`} cho x = 3.</li>
+</ul>
+
+<h3>3. Chương trình nhỏ nhất</h3>
+${C`
+#include <iostream>
+using namespace std;
+
+int main() {
+    int a, b;
+    cin >> a >> b;
+    int tong = a + b;
+    cout << "Tong = " << tong << "\n";
+    cout << a / b << " " << a % b << " " << (double)a / b;
+    return 0;
+}`}
+${lineNotes([
+  ['#include <iostream>', 'Nạp thư viện nhập/xuất (cin, cout).'],
+  ['using namespace std;', 'Cho phép viết cout thay vì std::cout.'],
+  ['int a, b;', 'Tạo 2 hộp số nguyên. Chưa gán thì bên trong là <b>rác</b>, đừng dùng trước khi gán.'],
+  ['cin >> a >> b;', 'Đọc 2 số người dùng gõ (cách nhau bởi khoảng trắng hoặc Enter) vào a rồi b.'],
+  ['int tong = a + b;', 'Tính rồi <b>gán</b> (=) vào hộp mới. Dấu = trong C++ là "cất vào", không phải "bằng nhau" (so sánh bằng là ==).'],
+  ['cout << "Tong = " << tong << "\\n";', 'In chữ trong ngoặc kép nguyên văn, rồi in giá trị của tong, rồi xuống dòng.'],
+  ['a / b', 'Hai số nguyên chia nhau thì ra <b>số nguyên</b>, phần thập phân bị bỏ: 7 / 2 = 3.'],
+  ['a % b', 'Phép chia lấy <b>dư</b>: 7 % 2 = 1. Hay dùng để kiểm tra chẵn lẻ (n % 2 == 0) hay chia hết.'],
+  ['(double)a / b', 'Ép a sang số thực trước khi chia, nên được phép chia thật: 3.5.'],
+])}
+${predict('Với a = 7, b = 2, hai dòng cout in ra gì?', S`
+int a = 7, b = 2;
+int tong = a + b;
+cout << "Tong = " << tong << "\n";
+cout << a / b << " " << a % b << " " << (double)a / b;`, 'Tong = 9\n3 1 3.5')}
+
+<h3>4. Quy tắc cốt lõi</h3>
+${steps([
+  `Biểu thức được tính theo kiểu của các toán hạng: int với int ra int. Chỉ cần một bên là double thì kết quả là double: ${K`7 / 2.0 = 3.5`}.`,
+  `${K`x++`} tăng x thêm 1. Viết riêng một dòng thì ${K`x++`} và ${K`++x`} như nhau; khác nhau khi dùng bên trong biểu thức (mục "Tăng/giảm" bên dưới).`,
+  `Mỗi kiểu có giới hạn: int chứa được khoảng ±2,1 tỉ. Vượt quá là <b>tràn số</b> ra kết quả sai, khi đó dùng ${K`long long`}.`,
+  `${K`cin >> s`} với string chỉ đọc tới khoảng trắng. Muốn đọc cả dòng dùng ${K`getline(cin, s)`}.`,
+])}
+${mcq('Sau lệnh <code>int x = 5 / 2 * 2.0;</code>, x bằng bao nhiêu?', ['5', '4', '4.0', '2'], 1,
+  'Tính từ trái sang phải: 5 / 2 = <b>2</b> (chia nguyên), rồi 2 * 2.0 = 4.0. Cất vào int được x = 4.')}
+`);
+
+/* ------------------------------ RẼ NHÁNH ------------------------------ */
+ZERO.branch = () => zero('branch', R`
+<h3>1. Vấn đề: chương trình phải biết quyết định</h3>
+<p>Từ trước tới giờ mọi lệnh đều chạy hết. Nhưng bài "xếp loại học lực" cần: điểm ≥ 8 thì in Giỏi, ngược lại thì in loại khác. Câu lệnh rẽ nhánh cho phép <b>chỉ chạy một phần code tuỳ điều kiện</b>.</p>
+
+<h3>2. Hình dung: ngã rẽ có biển chỉ đường</h3>
+<p>${K`if (điều kiện)`} là một ngã ba. Điều kiện là một câu hỏi chỉ có hai đáp án <b>đúng (true)</b> hoặc <b>sai (false)</b>, như ${K`diem >= 8`}, ${K`n % 2 == 0`}. Đúng thì rẽ vào khối ${K`{ }`} ngay sau if; sai thì rẽ vào ${K`else`} (nếu có), hoặc đi thẳng nếu không có else.</p>
+
+<h3>3. Chương trình nhỏ nhất: xếp loại</h3>
+${C`
+double score;
+cin >> score;
+if (score >= 8) {
+    cout << "Gioi";
+} else if (score >= 6.5) {
+    cout << "Kha";
+} else if (score >= 5) {
+    cout << "Trung binh";
+} else {
+    cout << "Yeu";
+}`}
+${lineNotes([
+  ['if (score >= 8) { ... }', 'Hỏi câu đầu tiên. Đúng thì in Giỏi và <b>bỏ qua toàn bộ phần còn lại</b> của chuỗi.'],
+  ['else if (score >= 6.5)', 'Chỉ được hỏi khi câu trước <b>sai</b>, nên tới đây đã chắc chắn score &lt; 8. Không cần viết lại score &lt; 8 &amp;&amp; score &gt;= 6.5.'],
+  ['else { ... }', 'Tất cả các câu trên đều sai thì chạy vào đây.'],
+])}
+${predict('Người dùng nhập 7.5. In ra gì?', S`
+double score = 7.5;
+if (score >= 8) {
+    cout << "Gioi";
+} else if (score >= 6.5) {
+    cout << "Kha";
+} else if (score >= 5) {
+    cout << "Trung binh";
+} else {
+    cout << "Yeu";
+}`, 'Kha', '7.5 ≥ 6.5 cũng ≥ 5, nhưng chuỗi else-if dừng ở nhánh <b>đúng đầu tiên</b>, nên chỉ in Kha.')}
+
+<h3>4. Quy tắc cốt lõi</h3>
+${steps([
+  `So sánh bằng là ${K`==`}. Viết ${K`if (x = 5)`} là <b>gán</b> 5 cho x, và điều kiện luôn đúng.`,
+  `Kết hợp điều kiện: ${K`&&`} (và, cả hai đều đúng), ${K`||`} (hoặc, ít nhất một cái đúng), ${K`!`} (phủ định). Không viết ${K`5 <= x <= 10`} mà phải viết ${K`x >= 5 && x <= 10`}.`,
+  `Luôn dùng ${K`{ }`} cho thân if, kể cả khi chỉ có 1 lệnh, để tránh nhầm lệnh nào thuộc if.`,
+  `${K`switch`} dùng khi so một biến nguyên/ký tự với nhiều giá trị cụ thể (thực đơn 1, 2, 3...). Mỗi ${K`case`} phải kết thúc bằng ${K`break`}, nếu không sẽ chạy lan sang case dưới.`,
+])}
+${mcq('x = 1. Đoạn <code>if (x &gt; 5); cout &lt;&lt; "Lon";</code> in ra gì?', ['Không in gì', 'Lon', 'Lỗi biên dịch', '1'], 1,
+  'Dấu <code>;</code> ngay sau if tạo một thân if <b>rỗng</b>. Lệnh cout đứng ngoài if nên luôn chạy. Đây là bẫy hay gặp trong dạng tìm lỗi.')}
+`);
+
+/* ------------------------------ VÒNG LẶP ------------------------------ */
+ZERO.loop = () => zero('loop', R`
+<h3>1. Vấn đề: lặp lại một việc nhiều lần</h3>
+<p>In các số từ 1 tới 100? Viết 100 lệnh cout là không ổn, còn "từ 1 tới n" với n nhập lúc chạy thì không thể viết sẵn được. Vòng lặp cho phép viết <b>một lần</b> và chạy <b>nhiều lần</b>.</p>
+
+<h3>2. Hình dung: chạy vòng quanh sân</h3>
+<p>Trước mỗi vòng, bạn tự hỏi "đã đủ chưa?" (điều kiện). Chưa đủ thì chạy thêm một vòng (thân vòng lặp) và đếm thêm 1 (cập nhật). Đủ rồi thì dừng. Quên đếm thì câu trả lời mãi là "chưa đủ": đó là <b>vòng lặp vô hạn</b>.</p>
+
+<h3>3. Chương trình nhỏ nhất: tổng 1 + 2 + ... + n</h3>
+${C`
+int n = 4;
+int sum = 0;
+int i;
+for (i = 1; i <= n; i++) {
+    sum += i;
+}
+cout << sum << " " << i;`}
+${lineNotes([
+  ['int sum = 0;', 'Biến "tích luỹ" phải được khởi tạo trước vòng lặp (tổng bắt đầu từ 0; tích bắt đầu từ 1).'],
+  ['i = 1', '<b>Khởi tạo</b>: chạy đúng 1 lần, trước tất cả.'],
+  ['i <= n', '<b>Điều kiện</b>: kiểm tra <b>trước mỗi vòng</b>. Sai là thoát ngay.'],
+  ['sum += i;', '<b>Thân</b>: viết gọn của sum = sum + i.'],
+  ['i++', '<b>Cập nhật</b>: chạy <b>sau</b> thân, rồi quay lại kiểm tra điều kiện.'],
+  ['cout << ... << i;', 'Khi thoát, i là giá trị <b>đầu tiên làm điều kiện sai</b>: 5, không phải 4.'],
+])}
+<p>Lập <b>bảng trace</b> (ghi giá trị biến sau mỗi vòng) là cách chắc chắn nhất để đọc vòng lặp:</p>
+<table class="t">
+<tr><th>Vòng</th><th>i khi kiểm tra</th><th>i &lt;= 4 ?</th><th>sum sau thân</th></tr>
+<tr><td>1</td><td>1</td><td>Đúng</td><td>1</td></tr>
+<tr><td>2</td><td>2</td><td>Đúng</td><td>3</td></tr>
+<tr><td>3</td><td>3</td><td>Đúng</td><td>6</td></tr>
+<tr><td>4</td><td>4</td><td>Đúng</td><td>10</td></tr>
+<tr><td>–</td><td>5</td><td>Sai → thoát</td><td>10</td></tr>
+</table>
+${predict('Đoạn code trên in ra gì?', S`
+int n = 4;
+int sum = 0;
+int i;
+for (i = 1; i <= n; i++) {
+    sum += i;
+}
+cout << sum << " " << i;`, '10 5')}
+
+<h3>4. Ba loại vòng lặp, chọn loại nào</h3>
+<table class="t">
+<tr><th>Loại</th><th>Kiểm tra điều kiện</th><th>Dùng khi</th></tr>
+<tr><td>${K`for (khởi tạo; điều kiện; cập nhật)`}</td><td>Trước mỗi vòng</td><td>Biết trước số lần: duyệt i từ 0 tới n - 1</td></tr>
+<tr><td>${K`while (điều kiện) { }`}</td><td>Trước mỗi vòng, có thể 0 lần</td><td>Lặp tới khi một điều gì đó xảy ra: tách chữ số khi n &gt; 0</td></tr>
+<tr><td>${K`do { } while (điều kiện);`}</td><td><b>Sau</b> mỗi vòng, chạy ít nhất 1 lần</td><td>Nhập lại tới khi hợp lệ</td></tr>
+</table>
+${steps([
+  'Biến trong điều kiện phải <b>thay đổi</b> trong thân vòng lặp, nếu không sẽ lặp vô hạn.',
+  `${K`break`} thoát hẳn vòng lặp gần nhất; ${K`continue`} bỏ phần còn lại của vòng này và sang vòng sau.`,
+  'Gặp câu đọc output có vòng lặp: lập bảng trace, đừng tính nhẩm.',
+])}
+${mcq('<code>int i = 10; while (i &lt; 5) i++;</code> chạy thân vòng lặp bao nhiêu lần?', ['0 lần', '1 lần', '5 lần', 'Vô hạn'], 0,
+  'while kiểm tra trước: 10 &lt; 5 sai ngay từ đầu, nên không chạy lần nào. Nếu là do-while thì vẫn chạy 1 lần.')}
+`);
+
+/* ------------------------------ HÀM ------------------------------ */
+ZERO.function = () => zero('function', R`
+<h3>1. Vấn đề: code lặp lại và chương trình quá dài</h3>
+<p>Cần kiểm tra số nguyên tố ở 3 chỗ khác nhau? Chép 3 lần đoạn code đó, sửa một lỗi thì phải sửa 3 nơi. <b>Hàm</b> cho phép đặt tên một đoạn code và gọi nó bất cứ khi nào cần. Đề thi cũng luôn cho sẵn "prototype" (dòng đầu của hàm) và yêu cầu bạn viết phần thân.</p>
+
+<h3>2. Hình dung: máy xay sinh tố</h3>
+<ul>
+<li><b>Tham số</b> là nguyên liệu bỏ vào (đầu vào).</li>
+<li><b>Thân hàm</b> là máy chạy (xử lý).</li>
+<li><b>Giá trị trả về</b> (${K`return`}) là ly sinh tố đưa ra (đầu ra). Hàm không trả gì có kiểu ${K`void`}.</li>
+<li><b>Gọi hàm</b> là bỏ nguyên liệu vào và bấm nút. Máy chỉ chạy khi được gọi.</li>
+</ul>
+
+<h3>3. Chương trình nhỏ nhất</h3>
+${C`
+int square(int x) {
+    x = x * x;
+    return x;
+}
+
+int main() {
+    int a = 3;
+    int b = square(a);
+    cout << a << " " << b;
+}`}
+${lineNotes([
+  ['int square(int x)', '<b>Kiểu trả về</b> (int), <b>tên hàm</b> (square), <b>danh sách tham số</b> (một int tên x).'],
+  ['x = x * x;', 'x là biến <b>riêng</b> của hàm, được tạo mới mỗi lần gọi và nhận <b>bản sao</b> giá trị truyền vào.'],
+  ['return x;', 'Trả kết quả về chỗ gọi và <b>kết thúc hàm ngay</b>; các lệnh phía sau return không chạy.'],
+  ['int b = square(a);', 'Gọi hàm: giá trị của a (3) được chép vào x. Hàm trả về 9, cất vào b.'],
+  ['cout << a', 'a vẫn là 3: hàm chỉ sửa bản sao x. Đây gọi là <b>truyền tham trị</b>.'],
+])}
+${predict('Chương trình trên in ra gì?', S`
+int square(int x) {
+    x = x * x;
+    return x;
+}
+
+int main() {
+    int a = 3;
+    int b = square(a);
+    cout << a << " " << b;
+}`, '3 9')}
+
+<h3>4. Muốn hàm sửa được biến bên ngoài</h3>
+${CN`
+void addOne(int& x) {   // & : x là TÊN KHÁC của biến được truyền vào (tham chiếu)
+    x = x + 1;          // sửa x tức là sửa thẳng biến gốc
+}
+// int a = 3; addOne(a);   → a thành 4`}
+<p>Bài 10 (Con trỏ) giải thích kỹ cơ chế này. Tạm nhớ: <b>có ${K`&`} sau kiểu thì sửa được biến gốc; không có thì chỉ là bản sao</b>.</p>
+
+<h3>5. Quy tắc cốt lõi</h3>
+${steps([
+  'Hàm phải được <b>khai báo trước khi gọi</b>: hoặc viết cả hàm phía trên main, hoặc viết prototype (dòng đầu + ;) phía trên main.',
+  `Hàm có kiểu trả về khác void thì <b>mọi đường đi</b> đều phải gặp ${K`return`}.`,
+  'Biến khai báo trong hàm (kể cả tham số) chỉ tồn tại trong hàm đó; hàm kết thúc là biến biến mất.',
+  'Đọc prototype của đề để biết: hàm nhận gì, có được sửa tham số không (có & hay không, có const không), phải trả về gì.',
+])}
+${mcq('<code>int sign(int n) { if (n &gt; 0) return 1; if (n &lt; 0) return -1; }</code> có vấn đề gì?', ['Không có vấn đề', 'Khi n = 0 hàm không gặp return nào: giá trị trả về không xác định', 'Lỗi vì có 2 return', 'Phải dùng else'], 1,
+  'Nhiều return là hợp lệ, nhưng phải phủ <b>mọi trường hợp</b>. Thêm <code>return 0;</code> ở cuối.')}
+`);
+
+/* ------------------------------ MẢNG 1 CHIỀU ------------------------------ */
+ZERO.array1d = () => zero('array1d', R`
+<h3>1. Vấn đề: rất nhiều giá trị cùng loại</h3>
+<p>Lưu điểm của 50 sinh viên bằng 50 biến ${K`d1, d2, ..., d50`}? Không thể viết vòng lặp qua chúng. <b>Mảng</b> là một biến chứa <b>nhiều ô cùng kiểu</b>, gọi từng ô bằng <b>số thứ tự</b>, nên vòng lặp đi qua được.</p>
+
+<h3>2. Hình dung: dãy tủ khoá đánh số từ 0</h3>
+<ul>
+<li>${K`int a[5];`} tạo 5 ngăn tủ <b>liền nhau</b>: a[0], a[1], a[2], a[3], a[4]. Số trong [] gọi là <b>chỉ số</b> (index), <b>bắt đầu từ 0</b>, nên ngăn cuối là a[4], không có a[5].</li>
+<li>Kích thước khai báo cố định (5). Thường khai báo dư, ví dụ ${K`int a[100];`}, rồi dùng thêm biến ${K`n`} để biết <b>đang dùng bao nhiêu ô</b>.</li>
+</ul>
+
+<h3>3. Chương trình nhỏ nhất: tìm số lớn nhất và vị trí của nó</h3>
+${C`
+int a[5] = {4, 7, 1, 9, 3};
+int n = 5;
+int maxVal = a[0], pos = 0;
+for (int i = 1; i < n; i++) {
+    if (a[i] > maxVal) {
+        maxVal = a[i];
+        pos = i;
+    }
+}
+cout << maxVal << " " << pos;`}
+${lineNotes([
+  ['int a[5] = {4, 7, 1, 9, 3};', 'Khai báo và gán giá trị ban đầu: a[0] = 4, a[1] = 7, ..., a[4] = 3.'],
+  ['int maxVal = a[0], pos = 0;', 'Giả sử phần tử đầu là lớn nhất. <b>Không khởi tạo bằng 0</b>, vì nếu mọi số đều âm thì kết quả sẽ sai.'],
+  ['for (int i = 1; i < n; i++)', 'Mẫu duyệt mảng: i chạy từ 0 (ở đây từ 1 vì a[0] đã xét) tới <b>n - 1</b>. Điều kiện là <code>i &lt; n</code>, không phải <code>i &lt;= n</code>.'],
+  ['if (a[i] > maxVal)', 'Gặp số lớn hơn thì cập nhật cả giá trị lẫn vị trí.'],
+])}
+${predict('Đoạn code trên in ra gì?', S`
+int a[5] = {4, 7, 1, 9, 3};
+int n = 5;
+int maxVal = a[0], pos = 0;
+for (int i = 1; i < n; i++) {
+    if (a[i] > maxVal) {
+        maxVal = a[i];
+        pos = i;
+    }
+}
+cout << maxVal << " " << pos;`, '9 3', 'Số 9 nằm ở chỉ số 3 (đếm từ 0).')}
+
+<h3>4. Quy tắc cốt lõi</h3>
+${steps([
+  `Chỉ số hợp lệ là 0 tới n - 1. Truy cập a[n] hay a[-1] là <b>tràn mảng</b>: C++ không báo lỗi mà âm thầm đọc/ghi vào vùng nhớ khác.`,
+  `Truyền mảng vào hàm phải truyền kèm số phần tử: ${K`void print(int a[], int n)`}. Hàm nhận được mảng gốc, sửa trong hàm là sửa luôn mảng ngoài.`,
+  `Không gán cả mảng ${K`b = a;`} và không ${K`cout << a;`} cả mảng được: phải dùng vòng lặp qua từng phần tử.`,
+  'Thêm hay xoá phần tử ở giữa mảng thì phải <b>dời</b> các phần tử phía sau và cập nhật n (mục "Thêm, xoá phần tử" có mô phỏng).',
+])}
+${mcq('Với <code>int a[5];</code>, chỉ số nào hợp lệ?', ['1 tới 5', '0 tới 5', '0 tới 4', '1 tới 4'], 2,
+  'Mảng 5 phần tử đánh số từ 0, nên phần tử cuối là a[4].')}
+`);
+
+/* ------------------------------ MẢNG 2 CHIỀU ------------------------------ */
+ZERO.array2d = () => zero('array2d', R`
+<h3>1. Vấn đề: dữ liệu dạng bảng</h3>
+<p>Điểm của 30 sinh viên ở 4 môn, bàn cờ 8×8, bản đồ nhiệt độ... là dữ liệu có <b>hàng và cột</b>. Mảng 2 chiều (ma trận) lưu đúng dạng đó.</p>
+
+<h3>2. Hình dung: bảng tính hay rạp chiếu phim</h3>
+<ul>
+<li>${K`int a[3][4];`} là bảng <b>3 hàng, 4 cột</b>. Ô ${K`a[i][j]`} ở <b>hàng i, cột j</b>, cả hai đều đếm từ 0, giống "hàng C, ghế số 5" trong rạp.</li>
+<li>Trong bộ nhớ, các hàng nằm nối đuôi nhau: hàng 0, rồi hàng 1, rồi hàng 2. Thực chất đây là "mảng của các mảng".</li>
+</ul>
+
+<h3>3. Chương trình nhỏ nhất: tổng một hàng và tổng một cột</h3>
+${C`
+int a[2][3] = {
+    {1, 2, 3},
+    {4, 5, 6}
+};
+int rows = 2, cols = 3;
+int rowSum = 0, colSum = 0;
+for (int j = 0; j < cols; j++) rowSum += a[1][j];
+for (int i = 0; i < rows; i++) colSum += a[i][2];
+cout << rowSum << " " << colSum;`}
+${lineNotes([
+  ['int a[2][3] = { {1, 2, 3}, {4, 5, 6} };', 'Mỗi cặp { } bên trong là một hàng. a[0][2] = 3, a[1][0] = 4.'],
+  ['rowSum += a[1][j];', 'Tổng <b>hàng 1</b>: giữ i = 1 cố định, cho j chạy hết các cột: 4 + 5 + 6 = 15.'],
+  ['colSum += a[i][2];', 'Tổng <b>cột 2</b>: giữ j = 2 cố định, cho i chạy hết các hàng: 3 + 6 = 9.'],
+])}
+${predict('Đoạn code trên in ra gì?', S`
+int a[2][3] = {
+    {1, 2, 3},
+    {4, 5, 6}
+};
+int rows = 2, cols = 3;
+int rowSum = 0, colSum = 0;
+for (int j = 0; j < cols; j++) rowSum += a[1][j];
+for (int i = 0; i < rows; i++) colSum += a[i][2];
+cout << rowSum << " " << colSum;`, '15 9')}
+<p>Duyệt <b>toàn bộ</b> bảng thì dùng hai vòng lặp lồng nhau: vòng ngoài đi qua từng hàng, vòng trong đi qua từng cột của hàng đó.</p>
+${CN`
+for (int i = 0; i < rows; i++) {
+    for (int j = 0; j < cols; j++) cout << a[i][j] << " ";
+    cout << "\n";               // hết một hàng thì xuống dòng
+}`}
+
+<h3>4. Quy tắc cốt lõi</h3>
+${steps([
+  `i là hàng (0 tới rows - 1), j là cột (0 tới cols - 1). Nhầm i với j là lỗi hay gặp nhất.`,
+  `Truyền vào hàm phải ghi rõ <b>số cột</b>: ${K`void f(int a[][MAX], int rows, int cols)`}, với MAX là hằng số dùng khi khai báo.`,
+  `Xét ô kề (trên, dưới, trái, phải) phải kiểm tra <b>biên</b> trước: ${K`i - 1 >= 0`}, ${K`j + 1 < cols`}... rồi mới truy cập.`,
+])}
+${mcq('Ma trận <code>int a[3][4]</code> lưu liên tiếp theo hàng. Ô <code>a[1][2]</code> là phần tử thứ mấy tính từ đầu (đếm từ 0)?', ['3', '5', '6', '7'], 2,
+  'Trước nó có trọn hàng 0 (4 ô) và 2 ô của hàng 1, nên chỉ số là 1 × 4 + 2 = 6.')}
+`);
+
+/* ------------------------------ CHUỖI ------------------------------ */
+ZERO.string = () => zero('string', R`
+<h3>1. Hai loại chuỗi trong C++</h3>
+<ul>
+<li><b>Chuỗi C</b> (${K`char s[100]`}): một <b>mảng ký tự</b>, kết thúc bằng ký tự đặc biệt ${K`'\0'`} (mã 0). Đề hay yêu cầu "tự viết hàm xử lý chuỗi", tức là làm việc với loại này.</li>
+<li><b>std::string</b> (${K`string s`}): kiểu tiện lợi của C++, tự quản lý độ dài, có ${K`s.length()`}, nối bằng ${K`+`}, so sánh bằng ${K`==`}.</li>
+</ul>
+
+<h3>2. Hình dung chuỗi C: dãy ô chữ có biển báo "hết"</h3>
+<p>${K`char s[10] = "Hi";`} tạo 10 ô ký tự: <code>'H' 'i' '\0' ? ? ...</code>. Mảng dài 10 nhưng chuỗi chỉ dài 2. Máy biết chuỗi kết thúc ở đâu nhờ ô ${K`'\0'`}, nên <b>mọi hàm xử lý chuỗi C đều chạy tới khi gặp '\0'</b>. Vì vậy luôn phải chừa thêm 1 ô cho nó.</p>
+
+<h3>3. Chương trình nhỏ nhất: độ dài và đổi sang chữ hoa</h3>
+${C`
+char s[] = "abc";
+int len = 0;
+while (s[len] != '\0') len++;
+for (int i = 0; i < len; i++) {
+    if (s[i] >= 'a' && s[i] <= 'z') s[i] = s[i] - 'a' + 'A';
+}
+cout << len << " " << strlen(s) << " " << sizeof(s) << " " << s;`}
+${lineNotes([
+  ['char s[] = "abc";', 'Không ghi kích thước thì máy tự đếm: 3 chữ + 1 ô \'\\0\' = <b>4 ô</b>.'],
+  ["while (s[len] != '\\0') len++;", 'Tự đếm độ dài: đi tới khi gặp ô kết thúc. Đây chính là cách hàm strlen làm.'],
+  ["s[i] >= 'a' && s[i] <= 'z'", 'Ký tự thực chất là một con số (mã ASCII). Chữ thường a..z nằm liền nhau trong bảng mã nên so sánh được.'],
+  ["s[i] = s[i] - 'a' + 'A';", 'Lấy khoảng cách tới \'a\' rồi cộng vào \'A\': \'b\' cách \'a\' 1 bước nên thành \'B\'.'],
+  ['strlen(s) / sizeof(s)', '<b>strlen</b> = số ký tự trước \'\\0\' (3). <b>sizeof</b> = số byte của cả mảng (4). Hay bị hỏi trong đề.'],
+])}
+${predict('Đoạn code trên in ra gì?', S`
+char s[] = "abc";
+int len = 0;
+while (s[len] != '\0') len++;
+for (int i = 0; i < len; i++) {
+    if (s[i] >= 'a' && s[i] <= 'z') s[i] = s[i] - 'a' + 'A';
+}
+cout << len << " " << strlen(s) << " " << sizeof(s) << " " << s;`, '3 3 4 ABC')}
+
+<h3>4. Quy tắc cốt lõi</h3>
+${steps([
+  `Mảng phải đủ chỗ cho cả ${K`'\0'`}: chuỗi "Hello" cần ${K`char s[6]`}.`,
+  `Với chuỗi C không gán ${K`s = "abc";`} và không so sánh ${K`s == t`} được. Dùng ${K`strcpy(s, "abc")`} và ${K`strcmp(s, t) == 0`} (thư viện &lt;cstring&gt;).`,
+  `Tự sửa chuỗi (xoá, chèn ký tự) thì nhớ dời luôn ô ${K`'\0'`}, hoặc đặt lại nó ở vị trí mới.`,
+  `Nhập: ${K`cin >> s`} dừng ở khoảng trắng; đọc cả dòng có dấu cách dùng ${K`cin.getline(s, 100)`} (chuỗi C) hoặc ${K`getline(cin, str)`} (string).`,
+])}
+${mcq('<code>char name[5] = "Hello";</code> có vấn đề gì?', ['Không sao', 'Thiếu chỗ cho \'\\0\': "Hello" cần 6 ô', 'Phải dùng dấu nháy đơn', 'Phải khai báo string'], 1,
+  '5 chữ + 1 ký tự kết thúc = 6. Trình biên dịch C++ sẽ báo lỗi dòng này.')}
 `);

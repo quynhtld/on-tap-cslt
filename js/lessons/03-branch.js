@@ -87,7 +87,8 @@ lesson({
   id: 'branch', group: 'Kiến thức nền', title: '3. Rẽ nhánh: if–else, switch',
   lead: 'Câu lệnh rẽ nhánh chọn đoạn code nào được chạy dựa trên điều kiện. Đề CQ năm rồi hỏi đúng sự khác nhau giữa if–else if và hai lệnh if rời.',
   html: () => R`
-${toc([['if', 'if / if–else / else if'], ['ab', 'else if khác gì 2 lệnh if?'], ['dang', 'else đi với if nào?'], ['sw', 'switch–case'], ['bug', 'Lỗi thường gặp'], ['q', 'Luyện tập']])}
+${toc([['zero', 'Học từ đầu (cho người mới)'], ['if', 'if / if–else / else if'], ['ab', 'else if khác gì 2 lệnh if?'], ['dang', 'else đi với if nào?'], ['sw', 'switch–case'], ['bug', 'Lỗi thường gặp'], ['q', 'Luyện tập']])}
+${ZERO.branch()}
 ${H2('if', 'if / if–else / else if')}
 ${C`
 if (dieuKien) {

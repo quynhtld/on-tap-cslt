@@ -180,7 +180,8 @@ lesson({
   id: 'array2d', group: 'Mảng, chuỗi, struct', title: '7. Mảng 2 chiều (ma trận)',
   lead: 'Ma trận là mảng của các mảng. TCTA năm rồi có cả câu 3 (25 điểm) về ma trận. Kỹ năng then chốt: duyệt, xét ô kề, xét biên, xét hình chữ nhật con.',
   html: () => R`
-${toc([['decl', 'Khai báo, truyền vào hàm'], ['trav', 'Các kiểu duyệt'], ['nb', 'Ô kề: 4 hướng, 8 hướng'], ['hot', 'Hotspot (TCTA 3a)'], ['sub', 'Ma trận con (TCTA 3b)'], ['dir', '8 hướng (Ragnarok 4)'], ['spi', 'Xoắn ốc'], ['q', 'Luyện tập']])}
+${toc([['zero', 'Học từ đầu (cho người mới)'], ['decl', 'Khai báo, truyền vào hàm'], ['trav', 'Các kiểu duyệt'], ['nb', 'Ô kề: 4 hướng, 8 hướng'], ['hot', 'Hotspot (TCTA 3a)'], ['sub', 'Ma trận con (TCTA 3b)'], ['dir', '8 hướng (Ragnarok 4)'], ['spi', 'Xoắn ốc'], ['q', 'Luyện tập']])}
+${ZERO.array2d()}
 ${H2('decl', 'Khai báo, truyền vào hàm')}
 ${C`
 const int MAXROW = 100, MAXCOL = 100;

@@ -283,7 +283,8 @@ lesson({
   id: 'array1d', group: 'Mảng, chuỗi, struct', title: '6. Mảng 1 chiều',
   lead: 'Mảng là dãy phần tử cùng kiểu nằm liên tiếp trong bộ nhớ, truy cập bằng chỉ số 0..n-1. Đề TCTA câu 5 và đề CQ câu 5 đều là bài mảng 1 chiều.',
   html: () => R`
-${toc([['decl', 'Khai báo & duyệt'], ['basic', 'Thuật toán cơ bản'], ['freq', 'Đếm tần suất / phân biệt'], ['ins', 'Thêm, xoá phần tử'], ['sort', 'Sắp xếp (tự viết, không có sort())'], ['bs', 'Tìm kiếm nhị phân'], ['sub', 'Bài toán đoạn con'], ['dec', 'Decode (TCTA 5b)'], ['q', 'Luyện tập']])}
+${toc([['zero', 'Học từ đầu (cho người mới)'], ['decl', 'Khai báo & duyệt'], ['basic', 'Thuật toán cơ bản'], ['freq', 'Đếm tần suất / phân biệt'], ['ins', 'Thêm, xoá phần tử'], ['sort', 'Sắp xếp (tự viết, không có sort())'], ['bs', 'Tìm kiếm nhị phân'], ['sub', 'Bài toán đoạn con'], ['dec', 'Decode (TCTA 5b)'], ['q', 'Luyện tập']])}
+${ZERO.array1d()}
 ${H2('decl', 'Khai báo & duyệt')}
 ${C`
 const int MAX_SIZE = 100;

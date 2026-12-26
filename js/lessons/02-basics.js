@@ -49,7 +49,8 @@ lesson({
   id: 'basics', group: 'Kiến thức nền', title: '2. Kiểu dữ liệu, biểu thức, nhập xuất',
   lead: 'Phần này nhỏ nhưng xuất hiện trong mọi câu: chia nguyên, ++/--, ép kiểu, short-circuit, cin/getline. Câu đọc output hay bẫy ở đây.',
   html: () => R`
-${toc([['prog', 'Khung chương trình'], ['types', 'Kiểu dữ liệu & kích thước'], ['ops', 'Toán tử'], ['div', 'Chia nguyên, chia dư'], ['inc', 'Tăng/giảm ++ --'], ['logic', 'So sánh, logic, short-circuit'], ['conv', 'Ép kiểu, char là số'], ['io', 'Nhập / xuất'], ['q', 'Luyện tập']])}
+${toc([['zero', 'Học từ đầu (cho người mới)'], ['prog', 'Khung chương trình'], ['types', 'Kiểu dữ liệu & kích thước'], ['ops', 'Toán tử'], ['div', 'Chia nguyên, chia dư'], ['inc', 'Tăng/giảm ++ --'], ['logic', 'So sánh, logic, short-circuit'], ['conv', 'Ép kiểu, char là số'], ['io', 'Nhập / xuất'], ['q', 'Luyện tập']])}
+${ZERO.basics()}
 
 ${H2('prog', 'Khung chương trình')}
 ${C`

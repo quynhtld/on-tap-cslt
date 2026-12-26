@@ -90,7 +90,8 @@ lesson({
   id: 'function', group: 'Kiến thức nền', title: '5. Hàm',
   lead: 'Đề thi cho prototype và yêu cầu viết thân hàm, nên phải đọc hiểu prototype: tham trị, tham chiếu &, con trỏ *, const, mảng làm tham số.',
   html: () => R`
-${toc([['def', 'Khai báo & định nghĩa'], ['param', 'Ba cách truyền tham số'], ['arr', 'Truyền mảng'], ['proto', 'Đọc prototype của đề'], ['scope', 'Phạm vi: biến cục bộ, toàn cục'], ['rec', 'Đệ quy'], ['q', 'Luyện tập']])}
+${toc([['zero', 'Học từ đầu (cho người mới)'], ['def', 'Khai báo & định nghĩa'], ['param', 'Ba cách truyền tham số'], ['arr', 'Truyền mảng'], ['proto', 'Đọc prototype của đề'], ['scope', 'Phạm vi: biến cục bộ, toàn cục'], ['rec', 'Đệ quy'], ['q', 'Luyện tập']])}
+${ZERO.function()}
 ${H2('def', 'Khai báo & định nghĩa')}
 ${C`
 // Khai báo (prototype) - đặt trên main để main biết hàm tồn tại

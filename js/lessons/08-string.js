@@ -115,7 +115,8 @@ lesson({
   id: 'string', group: 'Mảng, chuỗi, struct', title: '8. Chuỗi: C-string và std::string',
   lead: 'Chuỗi C là mảng char kết thúc bằng ký tự \'\\0\'. Hầu như mọi bài file văn bản và câu con trỏ mypointers trong đề TCTA đều dựa vào kiến thức này.',
   html: () => R`
-${toc([['c', 'Chuỗi C là gì'], ['lit', 'Chuỗi hằng và const char*'], ['io', 'Nhập chuỗi'], ['lib', 'Hàm thư viện <cstring>'], ['self', 'Tự viết các hàm xử lý chuỗi'], ['rev', 'Đảo chuỗi, chuẩn hoá khoảng trắng'], ['tok', 'Tách chuỗi'], ['cpp', 'std::string'], ['q', 'Luyện tập']])}
+${toc([['zero', 'Học từ đầu (cho người mới)'], ['c', 'Chuỗi C là gì'], ['lit', 'Chuỗi hằng và const char*'], ['io', 'Nhập chuỗi'], ['lib', 'Hàm thư viện <cstring>'], ['self', 'Tự viết các hàm xử lý chuỗi'], ['rev', 'Đảo chuỗi, chuẩn hoá khoảng trắng'], ['tok', 'Tách chuỗi'], ['cpp', 'std::string'], ['q', 'Luyện tập']])}
+${ZERO.string()}
 
 ${H2('c', 'Chuỗi C là gì')}
 ${C`

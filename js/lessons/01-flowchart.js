@@ -155,7 +155,8 @@ lesson({
   id: 'flowchart', group: 'Kiến thức nền', title: '1. Lưu đồ thuật toán',
   lead: 'Lưu đồ là sơ đồ mô tả thuật toán bằng các khối hình học nối nhau bằng mũi tên. Đề senior nào cũng có câu "vẽ lưu đồ" ở câu 1.',
   html: () => R`
-${toc([['sym', 'Các ký hiệu'], ['rule', 'Quy tắc vẽ'], ['pat', 'Mẫu cho if / while / do-while / for'], ['ex', 'Ví dụ chạy từng bước'], ['how', 'Cách vẽ một lưu đồ từ đề bài'], ['q', 'Câu hỏi nhanh']])}
+${toc([['zero', 'Học từ đầu (cho người mới)'], ['sym', 'Các ký hiệu'], ['rule', 'Quy tắc vẽ'], ['pat', 'Mẫu cho if / while / do-while / for'], ['ex', 'Ví dụ chạy từng bước'], ['how', 'Cách vẽ một lưu đồ từ đề bài'], ['q', 'Câu hỏi nhanh']])}
+${ZERO.flowchart()}
 ${H2('sym', 'Các ký hiệu')}
 ${V.flow(LEGEND)}
 <table class="t">

@@ -93,7 +93,8 @@ lesson({
   id: 'loop', group: 'Kiến thức nền', title: '4. Vòng lặp: for, while, do–while',
   lead: 'Vòng lặp lặp lại một khối lệnh. Phải nắm chắc: khi nào kiểm tra điều kiện, biến đếm có giá trị gì khi thoát, và cách lập bảng trace.',
   html: () => R`
-${toc([['three', 'Ba loại vòng lặp'], ['bc', 'break và continue'], ['trace', 'Lập bảng trace'], ['pre', 'while(--x) và while(x--)'], ['pat', 'Các mẫu vòng lặp hay dùng'], ['nest', 'Vòng lặp lồng nhau'], ['bug', 'Lỗi thường gặp'], ['q', 'Luyện tập']])}
+${toc([['zero', 'Học từ đầu (cho người mới)'], ['three', 'Ba loại vòng lặp'], ['bc', 'break và continue'], ['trace', 'Lập bảng trace'], ['pre', 'while(--x) và while(x--)'], ['pat', 'Các mẫu vòng lặp hay dùng'], ['nest', 'Vòng lặp lồng nhau'], ['bug', 'Lỗi thường gặp'], ['q', 'Luyện tập']])}
+${ZERO.loop()}
 
 ${H2('three', 'Ba loại vòng lặp')}
 ${C`
