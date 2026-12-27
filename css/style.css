@@ -501,3 +501,36 @@ mark.hl.flash { animation: hlflash 1.6s var(--ease); }
 .hl-acts { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
 .hl-empty { border: 1px dashed var(--line); border-radius: var(--radius); padding: 28px; text-align: center; line-height: 1.8; }
 @media print { mark.hl { background: #fde68a !important; color: #000 !important; } .hl-ui, .hl-toast, .hl-count { display: none !important; } }
+
+/* ---------- kiểm tra nhanh, điền code, viết code ---------- */
+.ck { border-left: 3px solid var(--accent); padding: 2px 0 2px 16px; margin: 22px 0 30px; }
+.ck-h { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.ck-h b { color: var(--accent); }
+.ck-h span, .from { font-size: 13.5px; color: var(--muted); }
+.from { margin: 18px 0 -8px; }
+.quiz input.blank { font: inherit; font-family: var(--mono); max-width: 100%; padding: 1px 6px; border: 1px solid var(--accent); border-radius: 4px; background: var(--panel); color: var(--text); }
+.quiz input.blank.good { border-color: var(--ok); background: var(--ok-soft); }
+.quiz input.blank.miss { border-color: var(--bad); background: var(--bad-soft); }
+.wc.wc-ok { border-color: var(--ok); }
+.wc-q { margin-bottom: 8px; }
+.wc-cap { font-size: 13.5px; color: var(--muted); }
+.quiz textarea.wc-ed { width: 100%; box-sizing: border-box; font-family: var(--mono); font-size: 14px; line-height: 1.55; padding: 10px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--code-bg); color: var(--text); resize: vertical; white-space: pre; overflow-x: auto; tab-size: 4; }
+.quiz textarea.wc-ed:focus, .quiz input.blank:focus { outline: 2px solid var(--accent); outline-offset: 0; }
+.wc-out ul { list-style: none; padding: 0; margin: 10px 0 4px; }
+.wc-out li.ok { color: var(--ok); }
+.wc-out li.no { color: var(--bad); }
+.wc-out p { margin: 8px 0; font-size: 14.5px; }
+.wc-hints { margin: 8px 0; }
+.wc-hints:not(:has(li:not([hidden]))) { display: none; }
+.wc-done { display: flex; gap: 8px; align-items: center; margin-top: 12px; font-size: 14.5px; color: var(--muted); cursor: pointer; }
+
+/* ---------- lưu câu hỏi (★), tách với đánh dấu chữ (🖍) ---------- */
+.quiz .star { float: right; margin: -4px -6px 4px 10px; font-size: 13px; padding: 4px 10px; color: var(--muted); }
+.quiz .star.on { color: var(--on-hl); background: var(--hl-a); border-color: var(--hl-a); font-weight: 600; }
+.qm-tools { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 8px; }
+.qm-tools button.on { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+.qm-group[hidden], .qm-item[hidden] { display: none; }
+.qm-group h2 a { color: var(--text); text-decoration: none; }
+.qm-group h2 a:hover { color: var(--accent); }
+@media (max-width: 600px) { .ck { padding-left: 10px; } .topbar #progressText { display: none; } }
+@media print { .star { display: none !important; } }

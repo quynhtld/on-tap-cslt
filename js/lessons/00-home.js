@@ -95,12 +95,12 @@ ${H2('plan', '5. Lộ trình ôn 2 ngày (26/12 → 28/12)')}
 <tr><th>Buổi</th><th>Học gì</th><th>Ghi chú</th></tr>
 <tr><td>Ngày 1 sáng</td><td><a href="#/pointer">Con trỏ</a>, <a href="#/dynamic">Cấp phát động & con trỏ nâng cao</a>, <a href="#/string">Chuỗi</a></td><td>Nền cho mọi thứ còn lại. Chạy hết visualizer.</td></tr>
 <tr><td>Ngày 1 chiều</td><td><a href="#/textfile">File văn bản</a>, <a href="#/binfile">File nhị phân</a>, <a href="#/struct">Struct</a></td><td>Câu 1 đề TCTA là dạng này. Học thuộc mẫu đọc file có dấu ${K`|`}.</td></tr>
-<tr><td>Ngày 1 tối</td><td><a href="#/linkedlist">DSLK</a>, <a href="#/stackqueue">Stack/Queue</a></td><td>Tự viết lại: thêm đầu/cuối, xoá đầu/giá trị/tất cả, đảo, giải phóng.</td></tr>
+<tr><td>Ngày 1 tối</td><td><a href="#/linkedlist">DSLK</a>, <a href="#/stackqueue">Stack/Queue</a>, <a href="#/pointer-practice">Chuyên đề con trỏ</a></td><td>Tự viết lại: thêm đầu/cuối, xoá đầu/giá trị/tất cả, đảo, giải phóng.</td></tr>
 <tr><td>Ngày 2 sáng</td><td><a href="#/array1d">Mảng 1D</a>, <a href="#/array2d">Mảng 2D</a>, <a href="#/trace">Luyện đọc output</a>, <a href="#/bughunt">Săn lỗi</a></td><td>Làm hết các quiz.</td></tr>
 <tr><td>Ngày 2 chiều</td><td><a href="#/exam-tcta">Làm lại đề TCTA</a> (bấm giờ, viết ra giấy), rồi <a href="#/exam-cq">CQ/CNTN</a>, <a href="#/exam-senior">đề senior</a></td><td>Tự làm trước, xem lời giải sau.</td></tr>
 <tr><td>Ngày 2 tối</td><td><a href="#/cheatsheet">Chép cheat sheet A4</a>, lướt <a href="#/flowchart">Lưu đồ</a>, các bài cơ bản</td><td>Chép tay cũng là ôn lại.</td></tr>
 </table>
-<p>Bạn mạnh viết code hơn, nên dành <b>nhiều thời gian hơn cho trace output và săn lỗi</b>. Hai dạng này mất điểm vì cẩu thả nhiều hơn là vì không biết.</p>
+<p>Yếu con trỏ thì ưu tiên trang <a href="#/pointer-practice">Chuyên đề con trỏ</a>: có đủ đọc output, tìm lỗi và viết code. Câu nào làm sai, bấm <b>☆ Lưu câu này</b> rồi làm lại ở trang <a href="#/saved">Câu hỏi đã lưu</a>.</p>
 
 ${H2('map', '6. Bản đồ bài học')}
 <div class="card-grid">

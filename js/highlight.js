@@ -10,7 +10,7 @@ const HL = {
   KEY: 'cslt-highlights',
   CTX: 32,
   // vùng không cho đánh dấu / không tính vào văn bản: phần thay đổi theo thao tác
-  SKIP: '.s-state, .s-vars, .s-msg, .s-ctrl, .w-input, textarea, input, select, button, .toc, .vpanel, .hl-ui, .pager, .done-btn, script, style, svg',
+  SKIP: '.s-state, .s-vars, .s-msg, .s-ctrl, .w-input, .wc-out, .wc-n, .res, textarea, input, select, button, .toc, .vpanel, .hl-ui, .pager, .done-btn, script, style, svg',
 
   all() {
     try { return JSON.parse(localStorage.getItem(HL.KEY) || '[]') || []; } catch (e) { return []; }
@@ -286,7 +286,8 @@ lesson({
   mount(root) {
     const clear = root.querySelector('#hlClear');
     if (clear) clear.onclick = () => { if (window.confirm('Xoá tất cả đoạn đã đánh dấu?')) { HL.save([]); location.reload(); } };
-    root.addEventListener('click', e => {
+    // gán onclick (không addEventListener): #content dùng chung, vào trang nhiều lần sẽ bị gắn chồng
+    root.onclick = e => {
       const d = e.target.closest('[data-del]');
       if (d) {
         HL.remove(d.dataset.del);
@@ -307,6 +308,6 @@ lesson({
         HL.save(list);
         window.dispatchEvent(new HashChangeEvent('hashchange'));
       }
-    });
+    };
   },
 });

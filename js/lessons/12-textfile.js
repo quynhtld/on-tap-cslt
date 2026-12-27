@@ -214,6 +214,8 @@ fout.close();
 void f(const char* filename) { ifstream fin(filename); ... }
 void g(string filename) { ifstream fin(filename.c_str()); ... }`}
 
+${ck('textfile:basic')}
+
 ${H2('read', 'Các cách đọc')}
 <table class="t">
 <tr><th>Lệnh</th><th>Đọc gì</th><th>Dừng ở đâu</th></tr>
@@ -227,6 +229,8 @@ ${H2('read', 'Các cách đọc')}
 <tr><td>${K`fin.peek()`}</td><td>Xem ký tự kế tiếp mà không lấy ra</td><td></td></tr>
 </table>
 <p>Mọi lệnh đọc trả về chính ${K`fin`}; ${K`fin`} được coi là ${K`false`} khi lần đọc gần nhất thất bại. Vì vậy có thể viết ${K`while (fin >> x)`}, ${K`while (getline(fin, line))`}.</p>
+
+${ck('textfile:read')}
 
 ${H2('delim', 'Đọc dòng có dấu phân cách')}
 <p>Mẫu cho dòng ${K`<chuỗi>|<chuỗi>|<chuỗi>|<số>|<số>`}: các trường chuỗi dùng getline với ${K`'|'`}, các trường số dùng ${K`>>`} rồi ${K`ignore()`} để bỏ dấu phân cách. Kết thúc dòng bằng ${K`ignore(1000, '\n')`}. Bấm Tiến để xem từng lệnh lấy ký tự nào (có thể sửa nội dung file):</p>
@@ -248,8 +252,12 @@ while (getline(fin, code, '|')) {
 ${W('fs-rating')}
 ${note('Dạng phân cách hỗn hợp', R`Đề Ragnarok: ${K`20260003|Lu Bo|Nguoi,9.5,12`} → ${K`getline(id, 10, '|')`}, ${K`getline(name, 50, '|')`}, ${K`getline(side, 10, ',')`}, ${K`>> power`}, ${K`ignore()`}, ${K`>> wins`}, ${K`ignore(1000, '\n')`}. Mỗi trường chuỗi đọc tới đúng ký tự phân cách ngay sau nó.`)}
 
+${ck('textfile:delim')}
+
 ${H2('eof', 'Bẫy eof()')}
 ${W('fs-eof')}
+
+${ck('textfile:eof')}
 
 ${H2('count', 'Không biết trước số dòng')}
 ${C`
@@ -270,6 +278,8 @@ while (getline(fin, line)) {
     // tách số trong line thủ công: duyệt ký tự, gặp '-' hoặc chữ số thì gom số
 }`}
 
+${ck('textfile:count')}
+
 ${H2('write', 'Ghi file, định dạng số')}
 ${C`
 ofstream fout("result.txt");
@@ -279,6 +289,8 @@ fout << "Users = " << nUsers << endl;
 fout << name << "|" << price << "|" << qty << endl;   // ghi đúng format đề yêu cầu
 // Không có fixed: precision(n) là tổng số chữ số có nghĩa, và 2.0 in thành "2"`}
 ${warn('Để ý', R`${K`double price = 15000000;`} mà ${K`cout << price`} sẽ in ${K`1.5e+07`}. Nếu đề muốn in giá dạng thường, phải ${K`fixed`} + ${K`precision`}.`)}
+
+${ck('textfile:write')}
 
 ${H2('tmpl', 'Mẫu bài: đọc → xử lý → ghi')}
 ${C`

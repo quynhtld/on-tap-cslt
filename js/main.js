@@ -53,6 +53,7 @@
     if (l.mount) l.mount(content);
     if (typeof mountVideoPanel === 'function') mountVideoPanel(content);
     if (typeof HL !== 'undefined') HL.apply(content, l.id);
+    if (typeof QM !== 'undefined') QM.apply(content, l.id);
     Reveal.watch(content);
     content.classList.remove('enter');
     void content.offsetWidth;

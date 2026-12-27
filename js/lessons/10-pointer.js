@@ -150,6 +150,8 @@ ${H2('mem', 'Bộ nhớ và địa chỉ')}
 <p>Bộ nhớ là một dãy byte được đánh số (địa chỉ). Mỗi biến chiếm một số byte liên tiếp; địa chỉ của biến là địa chỉ byte đầu tiên. Con trỏ ${K`int* p`} là một biến (8 byte trên máy 64-bit) mà <b>giá trị là một địa chỉ</b>.</p>
 ${W('ptr-basic')}
 
+${ck('pointer:mem')}
+
 ${H2('op', 'Hai toán tử & và *')}
 <table class="t">
 <tr><th>Ở đâu</th><th>${K`&`}</th><th>${K`*`}</th></tr>
@@ -157,6 +159,8 @@ ${H2('op', 'Hai toán tử & và *')}
 <tr><td>Trong biểu thức</td><td>${K`&x`} → <b>địa chỉ</b> của x</td><td>${K`*p`} → <b>ô nhớ</b> mà p trỏ tới (dereference)</td></tr>
 </table>
 <p>${K`*`} và ${K`&`} triệt tiêu nhau: ${K`*&x`} là x. ${K`int* a, b;`} chỉ có a là con trỏ, b là int!</p>
+
+${ck('pointer:op')}
 
 ${H2('arith', 'Số học con trỏ')}
 ${C`
@@ -171,6 +175,8 @@ q - p;               // 3: số PHẦN TỬ giữa hai con trỏ (cùng mảng)
 (*p)++;              // tăng giá trị được trỏ
 p < q;               // so sánh vị trí trong mảng`}
 
+${ck('pointer:arith')}
+
 ${H2('arr', 'Con trỏ và mảng: giống và khác (CQ câu 1b)')}
 <table class="t">
 <tr><th></th><th>${K`int a[10];`}</th><th>${K`int *p;`}</th></tr>
@@ -183,14 +189,20 @@ ${H2('arr', 'Con trỏ và mảng: giống và khác (CQ câu 1b)')}
 <tr><td><b>Giống nhau</b></td><td colspan="2">Cùng cú pháp truy cập ${K`a[i]`} ≡ ${K`*(a + i)`}, ${K`p[i]`} ≡ ${K`*(p + i)`}. Khi truyền mảng vào hàm, mảng biến thành con trỏ.</td></tr>
 </table>
 
+${ck('pointer:arr')}
+
 ${H2('pp', 'Con trỏ cấp 2, cấp 3')}
 <p>${K`int** pp = &p;`}: pp chứa địa chỉ của con trỏ p. Cách đọc: mỗi dấu ${K`*`} là "đi theo một mũi tên".</p>
 ${W('ptr-ppp')}
+
+${ck('pointer:pp')}
 
 ${H2('fn', 'Con trỏ làm tham số')}
 <p>Hai bài đọc output dưới đây nằm trong đề senior. Chú ý: tham số con trỏ là <b>bản sao</b>; sửa ${K`*p`} ảnh hưởng nơi gọi, nhưng gán ${K`p = ...`} thì không.</p>
 ${W('ptr-change')}
 ${W('ptr-process')}
+
+${ck('pointer:fn')}
 
 ${H2('const', 'const và con trỏ')}
 <table class="t">
@@ -201,6 +213,8 @@ ${H2('const', 'const và con trỏ')}
 <tr><td>${K`const int * const p = &x`}</td><td>Không</td><td>Không</td></tr>
 </table>
 <p>Mẹo đọc: đọc từ phải sang trái. ${K`const char* s`}: "s là con trỏ tới char hằng". Đó là lý do ${K`mypointers[0] = mypointers[1]`} hợp lệ nhưng ${K`mypointers[0][0] = 'h'`} thì không (xem bài <a href="#/string">Chuỗi</a>).</p>
+
+${ck('pointer:const')}
 
 ${H2('danger', 'Con trỏ nguy hiểm')}
 <table class="t">
@@ -219,6 +233,8 @@ int* good(int n) {
     int* p = new int[n];
     return p;         // ĐÚNG: vùng heap tồn tại tới khi delete[]
 }`}
+
+${ck('pointer:danger')}
 
 ${H2('q', 'Luyện tập')}
 ${predict('In ra gì?', S`int a[4] = {1, 2, 3, 4};

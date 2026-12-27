@@ -206,6 +206,8 @@ bool peek(const Stack &s, int &x) {
 }`}
 ${warn('Hai lỗi kinh điển', R`pop khi stack rỗng → đọc ${K`data[-1]`}, top thành -1. push khi đầy → ghi ra ngoài mảng (có thể đè lên chính biến top). Luôn kiểm tra ${K`isEmpty`} / ${K`isFull`}.`)}
 
+${ck('stackqueue:stackarr')}
+
 ${H2('stackll', 'Stack bằng DSLK')}
 <p>push = <b>thêm đầu</b>, pop = <b>xoá đầu</b>. Không bao giờ đầy.</p>
 ${C`
@@ -226,6 +228,8 @@ bool pop(LStack &s, int &x) {
     delete p;
     return true;
 }`}
+
+${ck('stackqueue:stackll')}
 
 ${H2('queue', 'Queue bằng DSLK và mảng vòng')}
 <p>Với DSLK: enqueue = <b>thêm cuối</b> (giữ con trỏ ${K`tail`}), dequeue = <b>xoá đầu</b>.</p>
@@ -254,6 +258,8 @@ bool dequeue(LQueue &q, int &x) {
 <p>Với mảng, nếu dequeue bằng cách dời cả mảng thì chậm; dùng <b>mảng vòng</b>: chỉ số đi tới cuối thì quay về 0.</p>
 ${W('sq-circular')}
 
+${ck('stackqueue:queue')}
+
 ${H2('app', 'Ứng dụng')}
 ${W('sq-brackets')}
 ${W('sq-postfix')}
@@ -267,6 +273,8 @@ void printBinary(int n) {
     while (pop(s, bit)) cout << bit;
 }
 // Đảo chuỗi: push từng ký tự rồi pop ra`}
+
+${ck('stackqueue:app')}
 
 ${H2('q', 'Luyện tập')}
 ${mcq('Push lần lượt 1, 2, 3, 4 (được pop xen kẽ bất kỳ lúc nào). Dãy pop nào KHÔNG thể xảy ra?', ['1 2 3 4', '4 3 2 1', '2 1 4 3', '3 1 4 2'], 3, 'Để pop 3 trước, stack phải đang chứa 1, 2 (2 nằm trên 1). Pop tiếp chỉ có thể ra 2 (hoặc push 4 rồi pop 4), không thể ra 1. Vì vậy "3 1 ..." không xảy ra.')}

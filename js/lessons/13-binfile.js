@@ -181,6 +181,8 @@ while (fin.read((char*)&s, sizeof(Student))) { ... }
 fin.gcount();                                       // số byte vừa đọc được`}
 <p>${K`(char*)&x`}: đổi địa chỉ của x sang ${K`char*`} (con trỏ tới byte) vì read/write làm việc với byte. Tham số thứ hai là <b>số byte</b>.</p>
 
+${ck('binfile:rw')}
+
 ${H2('seek', 'Di chuyển con trỏ file')}
 <table class="t">
 <tr><th>Lệnh</th><th>Ý nghĩa</th></tr>
@@ -205,9 +207,13 @@ bool readRecord(ifstream &fin, int i, Fighter &f) {   // đọc bản ghi thứ 
 }`}
 ${W('bin-seek')}
 
+${ck('binfile:seek')}
+
 ${H2('gps', 'Header + mảng (CNTN câu 2)')}
 <p>File gồm 4 byte số lượng n, tiếp theo là n bản ghi. Đề yêu cầu "số lần truy xuất file ít nhất": đọc n (1 lần), cấp phát, đọc cả khối n bản ghi (1 lần). Đừng đọc từng điểm hoặc từng tọa độ.</p>
 ${W('bin-gps')}
+
+${ck('binfile:gps')}
 
 ${H2('rec', 'File toàn bản ghi struct (không có header)')}
 ${C`
@@ -223,6 +229,8 @@ int readStudents(Student a[], const char* filename) {   // đề 1 senior câu 6
 ofstream fout(filename, ios::binary);          // mở ghi -> nội dung cũ bị xoá
 for (int i = 0; i < n; i++)
     if (!shouldRemove(a[i])) fout.write((char*)&a[i], sizeof(Student));`}
+
+${ck('binfile:rec')}
 
 ${H2('upd', 'Sửa tại chỗ một bản ghi')}
 ${C`
@@ -241,6 +249,8 @@ bool addPower(const char* path, const char* id, double bonus) {   // Ragnarok 5c
     return true;
 }`}
 ${warn('Đừng dùng ofstream để sửa', R`${K`ofstream f(path, ios::binary)`} sẽ <b>xoá sạch</b> file cũ. Muốn sửa một phần phải dùng ${K`fstream`} với ${K`ios::in | ios::out | ios::binary`}.`)}
+
+${ck('binfile:upd')}
 
 ${H2('var', 'Bản ghi độ dài thay đổi (Làng Code câu 5)')}
 <p>Khi mỗi bản ghi có độ dài khác nhau, không thể nhảy bằng ${K`i * sizeof`}. Đề cho mỗi bản ghi kết thúc bằng 2 byte kích thước, nên có thể <b>đọc ngược</b> từ cuối file:</p>
@@ -263,6 +273,8 @@ ${H2('rules', 'Lưu ý quan trọng')}
 <li>Đọc ghi số lượng lớn: tính offset bằng ${K`long long`} để không tràn.</li>
 <li>Đọc DSLK từ file nhị phân: đọc từng bản ghi vào biến tạm, rồi ${K`new Node`} và gán ${K`node->data = tmp`} (đề 2 senior câu 6.1).</li>
 </ul>
+
+${ck('binfile:rules')}
 
 ${H2('q', 'Luyện tập')}
 ${mcq('File nhị phân chỉ gồm các bản ghi <code>struct R { int a; double b; };</code> (sizeof = 16). File dài 160 byte. Bản ghi thứ 3 (đếm từ 0) bắt đầu ở byte nào?', ['3', '36', '48', '64'], 2, 'offset = i × sizeof = 3 × 16 = 48. File có 160 / 16 = 10 bản ghi.')}

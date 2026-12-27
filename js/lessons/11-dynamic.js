@@ -90,6 +90,8 @@ ${H2('why', 'Stack và heap')}
 <tr><td>Kích thước</td><td>Phải biết lúc biên dịch (mảng tĩnh), stack nhỏ (vài MB)</td><td>Tuỳ ý lúc chạy, lớn</td></tr>
 </table>
 
+${ck('dynamic:why')}
+
 ${H2('syn', 'Cú pháp new / delete')}
 ${C`
 int* p = new int;          // 1 số nguyên (giá trị rác)
@@ -105,6 +107,8 @@ a = nullptr;               // nên làm: tránh con trỏ treo
 delete nullptr;            // an toàn, không làm gì`}
 ${warn('Quy tắc cặp đôi', R`${K`new`} ↔ ${K`delete`}, ${K`new[]`} ↔ ${K`delete[]`}. Trộn lẫn (cấp new[] mà xoá delete) là lỗi — câu tìm lỗi đề Ragnarok dòng 9.`)}
 
+${ck('dynamic:syn')}
+
 ${H2('arr1', 'Mảng động 1 chiều')}
 ${C`
 int n;
@@ -118,6 +122,8 @@ delete[] a;
 int* createArray(int n);                         // cách 1: trả về con trỏ
 bool readPoints(Point* &points, int &count);     // cách 2: tham chiếu tới con trỏ`}
 ${W('removeneg')}
+
+${ck('dynamic:arr1')}
 
 ${H2('grow', 'Mảng tự tăng kích thước')}
 <p>Khi không biết trước số phần tử (đọc file không có số lượng ở đầu), có hai cách: <b>đọc 2 lần</b> (lần 1 đếm, cấp phát, lần 2 đọc thật — dùng trong lời giải loadWarriors), hoặc <b>tăng gấp đôi</b> khi đầy:</p>
@@ -134,6 +140,8 @@ void append(int*& a, int& n, int& capacity, int x) {
     a[n++] = x;
 }
 // dùng: int* a = nullptr; int n = 0, cap = 0;  append(a, n, cap, 5); ...`}
+
+${ck('dynamic:grow')}
 
 ${H2('arr2', 'Ma trận động int**')}
 ${W('matrix-alloc')}
@@ -153,6 +161,8 @@ for (int i = 0; i < newM; i++) {
 }
 return b;`}
 
+${ck('dynamic:arr2')}
+
 ${H2('str', 'Chuỗi động')}
 ${C`
 char* copyString(const char* s) {
@@ -165,6 +175,8 @@ char** names = new char*[n];
 for (int i = 0; i < n; i++) names[i] = copyString(buffer);
 // giải phóng: delete[] từng names[i], rồi delete[] names`}
 
+${ck('dynamic:str')}
+
 ${H2('err', 'Lỗi hay gặp (dạng tìm lỗi)')}
 <table class="t">
 <tr><th>Code sai</th><th>Hậu quả</th><th>Sửa</th></tr>
@@ -176,6 +188,8 @@ ${H2('err', 'Lỗi hay gặp (dạng tìm lỗi)')}
 <tr><td>Dùng sau khi delete</td><td>Đọc rác / crash</td><td>Lưu thông tin cần thiết trước khi delete</td></tr>
 <tr><td>Cấp phát trong vòng lặp không giải phóng</td><td>Rò rỉ bộ nhớ</td><td>Mỗi new có một delete tương ứng</td></tr>
 </table>
+
+${ck('dynamic:err')}
 
 ${H2('q', 'Luyện tập')}
 ${bughunt({ q: 'Hàm sau định cấp phát ma trận m × n toàn số 0 rồi trả về. Tìm 3 lỗi.', code: S`int** zeros(int m, int n) {

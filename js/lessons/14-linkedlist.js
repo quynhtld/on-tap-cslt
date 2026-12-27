@@ -342,6 +342,8 @@ Node* createNode(int x) {     // hàm phụ nên viết sẵn
 void deleteValue(Node* &pHead, int X);   // đề CQ: truyền con trỏ đầu bằng tham chiếu
 void removePrime(List& mylist);          // đề TCTA: dùng mylist.pHead thay cho pHead`}
 
+${ck('linkedlist:decl')}
+
 ${H2('trav', 'Duyệt')}
 ${W('ll-print')}
 ${C`
@@ -363,11 +365,15 @@ while (fast != nullptr && fast->pNext != nullptr) {
     fast = fast->pNext->pNext;
 }   // slow ở giữa`}
 
+${ck('linkedlist:trav')}
+
 ${H2('ins', 'Thêm node')}
 ${W('ll-addhead')}
 ${W('ll-addtail')}
 ${tip('Thêm cuối nhanh', R`Nếu phải thêm cuối nhiều lần (VD đọc file vào DSLK), giữ thêm con trỏ ${K`pTail`} tới node cuối: ${K`if (pHead == nullptr) pHead = p; else pTail->pNext = p; pTail = p;`} → không phải đi từ đầu mỗi lần.`)}
 ${W('ll-sorted')}
+
+${ck('linkedlist:ins')}
 
 ${H2('del', 'Xoá node')}
 <p>Xoá luôn có 2 trường hợp: <b>node cần xoá là node đầu</b> (phải đổi pHead) và <b>node ở giữa/cuối</b> (cần node đứng trước để bắc cầu). Nếu xoá <b>tất cả</b> node thoả điều kiện thì xoá đầu phải là vòng ${K`while`}, không phải ${K`if`}.</p>
@@ -375,9 +381,13 @@ ${W('ll-delete')}
 ${examBox('Câu 2c đề CQ (điểm thưởng)', 'Đề hỏi: "sau mỗi lệnh gán, biến trong hàm có giá trị gì" với danh sách 23 → ... → 2026 ở các địa chỉ 0xFA10, 0xFA20,... Mô phỏng trên dùng đúng các địa chỉ đó; nhập danh sách <code>23, 1, 5, 2026</code> và X = 2026 rồi đọc cột biến (pHead, prev, cur...) sau mỗi bước. Khi làm bài, kẻ bảng: dòng code | prev | cur | ghi chú.')}
 ${W('ll-prime')}
 
+${ck('linkedlist:del')}
+
 ${H2('rev', 'Đảo ngược, giải phóng')}
 ${W('ll-reverse')}
 ${W('ll-free')}
+
+${ck('linkedlist:rev')}
 
 ${H2('pat', 'Các mẫu hay ra đề')}
 ${W('ll-unique')}
@@ -418,6 +428,8 @@ void removeDuplicatesSorted(Node* pHead) {
 // Đọc file vào DSLK: mỗi bản ghi -> createNode -> thêm cuối bằng tail
 // Đếm số node, tổng, max: giống mảng nhưng duyệt bằng p = p->pNext`}
 <p>Các bài khác trong đề (cộng 2 số, trộn 2 danh sách, chuẩn hoá khoảng trắng trên DSLK ký tự, gộp tổng theo ngày) có lời giải đầy đủ ở trang <a href="#/exam-senior">Đề senior</a> và <a href="#/exam-cq">Đề CQ & CNTN</a>.</p>
+
+${ck('linkedlist:pat')}
 
 ${H2('bug', 'Lỗi thường gặp')}
 <table class="t">
