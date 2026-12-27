@@ -2,6 +2,7 @@
 
 /* Chuyên đề con trỏ: bài mới + gom bài cũ (pickQuiz lấy thẳng từ bài gốc, wc lấy từ ngân hàng viết code). */
 const PP_WRITE = [
+  ['w0', 'Khởi động: bài cũ viết lại bằng con trỏ', ['o-removex', 'o-sum2d', 'o-palin', 'o-words', 'o-sortstr', 'o-sortsv']],
   ['w1', 'Chặng 1: con trỏ và hàm', ['p-first', 'p-swap', 'p-minmax', 'p-sum', 'p-reverse', 'p-find', 'p-strlen', 'p-strcpy', 'p-pp', 'p-struct']],
   ['w2', 'Chặng 2: cấp phát động', ['d-evens', 'd-clone', 'd-append', 'd-removeneg', 'd-insert', 'd-matrix', 'd-transpose', 'd-copystr', 'd-crop']],
   ['w3', 'Chặng 3: danh sách liên kết', ['l-add', 'l-count', 'l-sorted', 'l-delete', 'l-reverse', 'l-prime', 'l-unique', 'l-partition', 'l-addtwo', 'l-merge', 'l-trim']],
@@ -20,13 +21,13 @@ lesson({
   id: 'pointer-practice', group: 'Luyện tập', title: 'Chuyên đề con trỏ (tổng hợp)',
   lead: 'Mọi bài tập dính tới con trỏ gom về một chỗ: đọc output, tìm lỗi, và nhiều nhất là viết code. Có bài mới, có bài lấy từ các bài học và đề thi trước.',
   html: () => R`
-${toc([['how', 'Cách dùng trang này'], ['sig', 'Chọn prototype: * hay *&'], ['five', 'Viết một hàm con trỏ từ trang giấy trắng'], ['read', 'Phần A: đọc output'], ['bugs', 'Phần B: tìm và sửa lỗi'], ['w1', 'Phần C1: viết code, con trỏ và hàm'], ['w2', 'Phần C2: viết code, cấp phát động'], ['w3', 'Phần C3: viết code, danh sách liên kết'], ['w4', 'Phần C4: viết code, stack, queue, file'], ['say', 'Phần D: câu hỏi giải thích'], ['mini', 'Đề mini 45 phút']])}
+${toc([['how', 'Cách dùng trang này'], ['sig', 'Chọn prototype: * hay *&'], ['five', 'Viết một hàm con trỏ từ trang giấy trắng'], ['old', 'Bài cũ dính tới con trỏ (bài 1–9)'], ['read', 'Phần A: đọc output'], ['bugs', 'Phần B: tìm và sửa lỗi'], ['w0', 'Phần C0: viết code, bài cũ viết lại bằng con trỏ'], ['w1', 'Phần C1: viết code, con trỏ và hàm'], ['w2', 'Phần C2: viết code, cấp phát động'], ['w3', 'Phần C3: viết code, danh sách liên kết'], ['w4', 'Phần C4: viết code, stack, queue, file'], ['say', 'Phần D: câu hỏi giải thích'], ['mini', 'Đề mini 45 phút']])}
 
 ${H2('how', 'Cách dùng trang này')}
 <table class="t">
 <tr><th>Nếu bạn...</th><th>Làm theo thứ tự</th></tr>
 <tr><td>Còn mơ hồ ${K`*`} và ${K`&`}</td><td>Học lại phần "Học từ đầu" của <a href="#/pointer">bài Con trỏ</a>, làm các cụm Kiểm tra nhanh trong bài, rồi mới quay lại đây</td></tr>
-<tr><td>Đọc hiểu được nhưng không tự viết được</td><td>Đọc hai mục kế tiếp, rồi làm chặng C1 → C2 → C3</td></tr>
+<tr><td>Đọc hiểu được nhưng không tự viết được</td><td>Đọc hai mục kế tiếp, rồi làm C0 → C1 → C2 → C3</td></tr>
 <tr><td>Chỉ còn ít thời gian</td><td>Ưu tiên: ${K`swapInt`}, ${K`append`}, ${K`removeNegative`}, ma trận động, ${K`addHead/addTail`}, ${K`deleteValue`}, đảo danh sách</td></tr>
 </table>
 <p>Tiến độ viết code (đánh dấu ô "đã tự viết được" ở cuối mỗi bài):</p>
@@ -86,6 +87,32 @@ int main() {
     for (int i = 0; i < n; i++) cout << a[i] << " ";
     delete[] a;
 }`, '', '2 4 6 ')}
+
+${H2('old', 'Bài cũ dính tới con trỏ (bài 1–9)')}
+<p>Con trỏ đã xuất hiện từ trước bài 10, chỉ là chưa gọi tên. Làm phần này trước để nối kiến thức cũ với kiến thức mới.</p>
+<h3>Truyền tham số: bản sao, tham chiếu hay địa chỉ</h3>
+<p>So sánh ba cách truyền: tham trị, con trỏ, tham chiếu.</p>
+${W('swap3')}
+${pickQuiz('function', 'int square(int x)')}
+${pickQuiz('function', 'void f(int a[], int n, int k)')}
+${pickQuiz('function', 'nhận được mảng mới cấp phát')}
+${pickQuiz('struct', 'void reset(Student s)')}
+${pickQuiz('struct', 'void move1(Point p)')}
+${pickQuiz('bughunt', '2. Tìm giá trị lớn nhất')}
+${pickQuiz('bughunt', '3. Xoá phần tử')}
+<h3>Kiểm tra NULL trước khi dùng</h3>
+${pickQuiz('basics', 'gây crash nếu')}
+<h3>Mảng thật ra là con trỏ khi vào hàm</h3>
+${pickQuiz('array1d', 'sizeof(a)')}
+${pickQuiz('array2d', 'phần tử thứ mấy')}
+${pickQuiz('array2d', '&a[0][0]')}
+<h3>Chuỗi C: char* chạy trên mảng ký tự</h3>
+${pickQuiz('string', 'char* p = s + 2')}
+${pickQuiz('string', 'Đoạn sai của đề Ragnarok')}
+${pickQuiz('string', 'strcmp(a, b) < 0')}
+${pickQuiz('string', 'strcpy(s, "Hello")')}
+${pickQuiz('bughunt', '7. Đảo ngược')}
+${pickQuiz('bughunt', '8. Sao chép')}
 
 ${H2('read', 'Phần A: đọc output')}
 <h3>Bài mới</h3>
@@ -153,7 +180,13 @@ int main() {
     cout << a[0].x << " " << a[1].x << " " << a[2].x << " " << *a[0].link;
 }`, '1 50 53 50', 'a[2].link trỏ a[1].x nên a[1].x = 50. p là &amp;a[1], link của nó trỏ a[2].x: 3 + 50 = 53.')}
 
-<h3>Gom từ các bài trước</h3>
+<h3>Gom từ bài học và đề thi</h3>
+${pickQuiz('pointer', '*p++ = 10')}
+${pickQuiz('pointer', '*p = *q;')}
+${pickQuiz('pointer', 'void f(int *p, int *&q)')}
+${pickQuiz('dynamic', 'b[2] = 7')}
+${pickQuiz('linkedlist', 'head->pNext->pNext->data = 9')}
+${pickQuiz('linkedlist', 'đứng sau')}
 ${pickQuiz('trace', 'change(int* p')}
 ${W('ptr-change')}
 ${pickQuiz('trace', 'process(int *p')}
@@ -190,7 +223,7 @@ ${bughunt({ q: 'B2. Chèn x vào ngay sau node đầu tiên có data == key. Tì
   { line: 8, why: 'Nối trước vào q làm mất phần sau danh sách. Hai dòng 8 và 9 phải đổi chỗ.', fix: 'q->pNext = p->pNext;' },
   { line: 9, why: 'Lúc này p->pNext đã là q nên q tự trỏ vào mình: duyệt sẽ lặp vô hạn.', fix: 'p->pNext = q;' }],
   explain: '<p>Hàm không cần <code>Node*&amp;</code> vì không bao giờ đổi node đầu.</p>' })}
-<h3>Gom từ các bài trước</h3>
+<h3>Gom từ bài học và trang săn lỗi</h3>
 ${pickQuiz('dynamic', 'cấp phát ma trận m × n toàn số 0')}
 ${pickQuiz('bughunt', '10. ★')}
 ${pickQuiz('bughunt', '11. ')}
@@ -198,9 +231,12 @@ ${pickQuiz('bughunt', '12. ')}
 ${pickQuiz('bughunt', '15. ★')}
 ${pickQuiz('bughunt', '16. ')}
 ${pickQuiz('bughunt', '17. ')}
+${pickQuiz('bughunt', '13. ')}
+${pickQuiz('bughunt', '14. ')}
+${pickQuiz('binfile', 'cộng điểm cho bản ghi idx')}
 ${pickQuiz('stackqueue', 'Hàm dequeue')}
 
-${PP_WRITE.map(([id, title, ids], i) => H2(id, `Phần C${i + 1}: viết code. ${title}`) + ids.map(wc).join('')).join('\n')}
+${PP_WRITE.map(([id, title, ids], i) => H2(id, `Phần C${i}: viết code. ${title}`) + ids.map(wc).join('')).join('\n')}
 
 ${H2('say', 'Phần D: câu hỏi giải thích')}
 <p>Dạng này chấm bằng lập luận. Tự nói thành lời hoặc viết ra giấy trước khi mở lời giải.</p>

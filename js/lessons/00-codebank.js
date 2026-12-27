@@ -1494,3 +1494,146 @@ int main() {
     tShowFree(f);
     return 0;
 }`, out: 'Binh Chi .\nAn Dung .' };
+
+/* ==================== BÀI CŨ (bài 5–9) VIẾT LẠI BẰNG CON TRỎ ==================== */
+WC['o-removex'] = {
+  t: 'Xoá mọi phần tử bằng x (bài Mảng 1 chiều)', src: 'từ bài 6',
+  q: R`Mảng tĩnh a có n phần tử. Giữ lại các phần tử khác x, dồn về đầu mảng, trả về số phần tử còn lại. Dùng hai con trỏ: một để đọc, một để ghi. Không dùng ${K`[]`}.`,
+  sig: 'int removeX(int* a, int n, int x)',
+  hints: ['Cả hai con trỏ xuất phát từ a. Con trỏ đọc luôn tiến, con trỏ ghi chỉ tiến khi vừa ghi.', R`${K`if (*r != x) { *w = *r; w++; }`}`, R`Số phần tử còn lại là ${K`w - a`}.`],
+  must: [[/!=x/, 'điều kiện giữ lại'], [/\*\w+(\+\+)?=\*\w+/, 'chép qua con trỏ'], [/return\w+(-a)?;/, 'trả về số phần tử còn lại'], [/\w\[/, 'không dùng <code>[]</code>', true]],
+  sol: S`int removeX(int* a, int n, int x) {
+    int* w = a;
+    for (int* r = a; r < a + n; r++) {
+        if (*r != x) {
+            *w = *r;
+            w++;
+        }
+    }
+    return w - a;
+}`, main: T_ARR + S`int main() {
+    int a[6] = {3, 5, 3, 3, 7, 3};
+    int n = removeX(a, 6, 3);
+    cout << n << ": ";
+    tShow(a, n);
+    cout << removeX(a, n, 100) << endl;
+    return 0;
+}`, out: '2: 5 7\n2' };
+
+WC['o-sum2d'] = {
+  t: 'Tính tổng ma trận bằng một con trỏ (bài Mảng 2 chiều)', src: 'từ bài 7',
+  q: R`Ma trận tĩnh ${K`int a[2][3]`} nằm liên tiếp theo từng hàng, nên một ${K`int*`} đi được hết. Viết hàm tính tổng, và hàm trả về con trỏ tới ô (i, j) của ma trận có n cột. Gọi: ${K`sumGrid(&a[0][0], 2, 3)`}.`,
+  sig: ['int sumGrid(const int* p, int m, int n)', 'int* cellAt(int* p, int n, int i, int j)'],
+  hints: [R`Có tất cả ${K`m * n`} phần tử nằm liền nhau.`, R`Ô (i, j) đứng sau i hàng đầy đủ và j ô: ${K`p + i * n + j`}.`],
+  must: [[/m\*n|n\*m/, 'duyệt đủ m × n phần tử'], [/i\*n\+j|n\*i\+j|j\+i\*n/, 'công thức vị trí ô (i, j)']],
+  sol: S`int sumGrid(const int* p, int m, int n) {
+    int s = 0;
+    for (int k = 0; k < m * n; k++) {
+        s += *(p + k);
+    }
+    return s;
+}
+
+int* cellAt(int* p, int n, int i, int j) {
+    return p + i * n + j;
+}`, main: S`int main() {
+    int a[2][3] = {{1, 2, 3}, {4, 5, 6}};
+    cout << sumGrid(&a[0][0], 2, 3) << endl;
+    *cellAt(&a[0][0], 3, 1, 2) = 60;
+    cout << a[1][2] << " " << *cellAt(&a[0][0], 3, 0, 1) << endl;
+    return 0;
+}`, out: '21\n60 2' };
+
+WC['o-palin'] = {
+  t: 'Kiểm tra chuỗi đối xứng bằng hai con trỏ (bài Chuỗi)', src: 'từ bài 8',
+  q: R`Trả true nếu chuỗi đọc xuôi và ngược giống nhau. Chuỗi rỗng coi là đối xứng. Được dùng ${K`strlen`}.`,
+  sig: 'bool isPalindrome(const char* s)',
+  hints: [R`Con trỏ trái ở s, con trỏ phải ở ${K`s + strlen(s) - 1`} (ký tự cuối, không phải '\0').`, 'Khác nhau thì trả false ngay. Đi hết mà không khác thì trả true.'],
+  must: [[/strlen\(s\)-1/, 'con trỏ phải đứng ở ký tự cuối'], [/\*\w+!=\*\w+|\*\w+==\*\w+/, 'so sánh hai ký tự được trỏ'], [/returnfalse/, 'trả false khi khác nhau'], [/returntrue/, 'trả true ở cuối']],
+  sol: S`bool isPalindrome(const char* s) {
+    const char* l = s;
+    const char* r = s + strlen(s) - 1;
+    while (l < r) {
+        if (*l != *r) return false;
+        l++;
+        r--;
+    }
+    return true;
+}`, main: S`int main() {
+    cout << isPalindrome("radar") << isPalindrome("abba")
+         << isPalindrome("abca") << isPalindrome("x") << isPalindrome("") << endl;
+    return 0;
+}`, out: '11011' };
+
+WC['o-words'] = {
+  t: 'Đếm từ bằng con trỏ (bài Chuỗi, săn lỗi số 9)', src: 'từ bài 8',
+  q: R`Đếm số từ trong chuỗi. Các từ cách nhau bởi một hoặc nhiều dấu cách, đầu và cuối cũng có thể có dấu cách. Dùng con trỏ chạy trên chuỗi, không dùng ${K`[]`}.`,
+  sig: 'int countWords(const char* s)',
+  hints: ['Một từ bắt đầu ở ký tự khác dấu cách mà ngay trước nó không ở trong từ nào.', R`Biến ${K`bool inWord = false;`} nhớ trạng thái. Gặp dấu cách thì về false.`],
+  must: [[/!='\\0'|while\(\*|;\*\w+;/, 'dừng ở cuối chuỗi'], [/=false/, 'ban đầu chưa ở trong từ nào'], [/\*\w+(==|!=)''/, 'xét dấu cách qua con trỏ'], [/\w\[/, 'không dùng <code>[]</code>', true]],
+  sol: S`int countWords(const char* s) {
+    int count = 0;
+    bool inWord = false;
+    for (const char* p = s; *p != '\0'; p++) {
+        if (*p == ' ') {
+            inWord = false;
+        } else if (!inWord) {
+            inWord = true;
+            count++;
+        }
+    }
+    return count;
+}`, main: S`int main() {
+    cout << countWords("  hoc   con tro  ") << " " << countWords("") << " " << countWords("   ") << endl;
+    return 0;
+}`, out: '3 0 0' };
+
+WC['o-sortstr'] = {
+  t: 'Sắp xếp mảng con trỏ chuỗi (TCTA câu 2c)', src: 'từ bài 8, đề TCTA',
+  q: R`Sắp các chuỗi <b>giảm dần theo độ dài</b> bằng cách đổi chỗ con trỏ, không chép ký tự nào. Trong đề là đoạn code cho sẵn để đọc, ở đây bạn tự viết.`,
+  sig: 'void sortByLength(const char* s[], int n)',
+  hints: [R`${K`s[i]`} là một ${K`const char*`}. So bằng ${K`strlen(s[i])`}.`, R`Biến tạm phải cùng kiểu với phần tử: ${K`const char* t = s[i];`}`],
+  must: [[/strlen\(s\[\w+\]\)/, 'so sánh bằng strlen'], [/constchar\*\w+=s\[/, 'biến tạm kiểu <code>const char*</code>'], [/s\[[^\]]+\]=s\[/, 'đổi chỗ con trỏ'], [/strcpy/, 'không dùng strcpy (chuỗi hằng không ghi được)', true]],
+  sol: S`void sortByLength(const char* s[], int n) {
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = i + 1; j < n; j++) {
+            if (strlen(s[i]) < strlen(s[j])) {
+                const char* t = s[i];
+                s[i] = s[j];
+                s[j] = t;
+            }
+        }
+    }
+}`, main: S`int main() {
+    const char* s[4] = {"C++", "Hello World", "FITUS", "Final Exam"};
+    sortByLength(s, 4);
+    for (int i = 0; i < 4; i++) cout << s[i] << endl;
+    return 0;
+}`, out: 'Hello World\nFinal Exam\nFITUS\nC++' };
+
+WC['o-sortsv'] = {
+  t: 'Sắp mảng con trỏ tới struct (bài Struct)', src: 'từ bài 9',
+  q: R`${K`p[i]`} trỏ tới sinh viên thứ i. Sắp mảng con trỏ để gpa giảm dần, mảng sinh viên gốc phải giữ nguyên thứ tự.`,
+  pre: PRE_SV, sig: 'void sortPtrs(Student* p[], int n)',
+  hints: [R`${K`p[i]`} là con trỏ nên viết ${K`p[i]->gpa`}.`, R`Đổi chỗ hai con trỏ: ${K`Student* t = p[i]; p[i] = p[j]; p[j] = t;`}. Viết ${K`*p[i] = *p[j]`} là chép cả struct, làm đổi mảng gốc.`],
+  must: [[/p\[[^\]]+\]->gpa/, 'so sánh qua <code>p[i]-&gt;gpa</code>'], [/Student\*\w+=p\[/, 'biến tạm kiểu <code>Student*</code>'], [/\*p\[[^\]]+\]=/, 'không ghi vào <code>*p[i]</code> (làm đổi mảng gốc)', true]],
+  sol: S`void sortPtrs(Student* p[], int n) {
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = i + 1; j < n; j++) {
+            if (p[i]->gpa < p[j]->gpa) {
+                Student* t = p[i];
+                p[i] = p[j];
+                p[j] = t;
+            }
+        }
+    }
+}`, main: S`int main() {
+    Student a[3] = {{"An", 7}, {"Binh", 9}, {"Chi", 8}};
+    Student* p[3] = {&a[0], &a[1], &a[2]};
+    sortPtrs(p, 3);
+    for (int i = 0; i < 3; i++) cout << p[i]->name << " ";
+    cout << endl;
+    for (int i = 0; i < 3; i++) cout << a[i].name << " ";
+    cout << endl;
+    return 0;
+}`, out: 'Binh Chi An\nAn Binh Chi' };

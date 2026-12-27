@@ -171,7 +171,7 @@ function logQuiz(q, html, key) {
     id = key.startsWith('code|') ? key.slice(5) : 'q' + h.toString(36);
     html = html.replace('<div class="quiz-label">', `<button class="star" data-qid="${id}" aria-pressed="false">☆ Lưu câu này</button><div class="quiz-label">`);
   }
-  if (QUIZ_LOG) QUIZ_LOG.push({ q, html, id });
+  if (QUIZ_LOG) QUIZ_LOG.push({ q, html, id, key: key || q });
   return html;
 }
 function quizLog(lessonId) {
@@ -183,7 +183,9 @@ function quizLog(lessonId) {
   return QUIZ_CACHE[lessonId];
 }
 function pickQuiz(lessonId, key, from) {
-  const hit = quizLog(lessonId).find(x => x.q.includes(key));
+  const log = quizLog(lessonId);
+  // nhiều câu cùng đề "In ra gì?" nên không thấy trong đề thì tìm tiếp trong code
+  const hit = log.find(x => x.q.includes(key)) || log.find(x => x.key.includes(key));
   if (!hit) return `<p style="color:var(--bad)">Lỗi widget: không tìm thấy câu "${esc(key)}" ở bài ${esc(lessonId)}</p>`;
   return `<div class="from">Lấy từ: <a href="#/${lessonId}">${from || APP.byId[lessonId].title}</a></div>` + hit.html;
 }
