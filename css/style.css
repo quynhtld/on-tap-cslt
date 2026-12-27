@@ -475,3 +475,29 @@ a.btn:hover { background: var(--accent-soft); }
 .zflow { overflow-x: auto; margin: 8px 0 12px; }
 .zflow svg.diagram { max-width: 100%; height: auto; }
 .ln-notes th { background: var(--code-bg); }
+
+/* ---------- đánh dấu (highlight) ---------- */
+mark.hl { background: var(--hl-a); color: var(--on-hl); border-radius: 2px; padding: 0 1px; cursor: pointer; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+pre.code mark.hl { color: inherit; background: color-mix(in srgb, var(--hl-a) 70%, transparent); }
+mark.hl.flash { animation: hlflash 1.6s var(--ease); }
+@keyframes hlflash { 0%, 40% { box-shadow: 0 0 0 4px var(--accent); } 100% { box-shadow: 0 0 0 0 transparent; } }
+.hl-ui { position: fixed; z-index: 90; display: none; gap: 4px; align-items: center; padding: 4px; border-radius: 10px; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 6px 24px rgba(0, 0, 0, .22); animation: fadeUp .16s var(--ease); max-width: calc(100vw - 16px); flex-wrap: wrap; }
+.hl-ui button { font-size: 14px; padding: 6px 12px; border-radius: 7px; }
+.hl-ui button:first-of-type { background: var(--accent); color: var(--on-accent); border-color: var(--accent); font-weight: 600; }
+.hl-ui .hl-note { font-size: 13px; padding: 4px 8px; max-width: 280px; color: var(--muted); }
+.hl-toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 95; background: var(--text); color: var(--bg); padding: 9px 16px; border-radius: 999px; font-size: 14px; box-shadow: var(--shadow); animation: fadeUp .2s var(--ease); transition: opacity .4s; }
+.hl-toast.out { opacity: 0; }
+.hl-count { color: var(--muted); text-decoration: none; font-size: 14px; padding: 3px 8px; border-radius: 6px; border: 1px solid var(--line); white-space: nowrap; }
+.hl-count:hover { border-color: var(--accent); color: var(--text); }
+.hl-tools { display: flex; align-items: center; justify-content: space-between; margin: 0 0 8px; }
+.hl-group h2 a { color: var(--text); text-decoration: none; }
+.hl-group h2 a:hover { color: var(--accent); }
+.hl-item { border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); padding: 12px 16px; margin: 10px 0; }
+.hl-item blockquote { margin: 6px 0; padding: 4px 12px; border-left: 0; background: var(--hl-a); color: var(--on-hl); border-radius: 4px; white-space: pre-wrap; line-height: 1.6; }
+.hl-item.lost blockquote { opacity: .6; }
+.hl-meta { font-size: 12.5px; color: var(--muted); }
+.hl-lost { color: var(--bad); }
+.hl-n { font-size: 14.5px; margin: 6px 0; }
+.hl-acts { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.hl-empty { border: 1px dashed var(--line); border-radius: var(--radius); padding: 28px; text-align: center; line-height: 1.8; }
+@media print { mark.hl { background: #fde68a !important; color: #000 !important; } .hl-ui, .hl-toast, .hl-count { display: none !important; } }

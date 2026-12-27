@@ -52,6 +52,7 @@
     });
     if (l.mount) l.mount(content);
     if (typeof mountVideoPanel === 'function') mountVideoPanel(content);
+    if (typeof HL !== 'undefined') HL.apply(content, l.id);
     Reveal.watch(content);
     content.classList.remove('enter');
     void content.offsetWidth;
@@ -69,7 +70,12 @@
     sidebar.classList.remove('open');
     if (anchor) {
       const t = document.getElementById(anchor);
-      if (t) { t.scrollIntoView(); return; }
+      if (t) {
+        t.scrollIntoView({ block: t.matches('mark') ? 'center' : 'start' });
+        if (t.matches('mark')) content.querySelectorAll(`mark.hl[data-hid="${t.dataset.hid}"]`).forEach(x => { x.classList.remove('flash'); void x.offsetWidth; x.classList.add('flash'); });
+        document.title = l.title.replace(/<[^>]+>/g, '') + ' · Ôn thi CSLT';
+        return;
+      }
     }
     window.scrollTo(0, 0);
     document.title = l.title.replace(/<[^>]+>/g, '') + ' · Ôn thi CSLT';
