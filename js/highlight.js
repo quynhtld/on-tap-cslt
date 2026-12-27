@@ -200,7 +200,7 @@ const HL = {
     if (!HL.rangeOffsets(root, r)) { HL.hideUi(); return; }
     const rects = r.getClientRects();
     const rect = rects.length ? rects[rects.length - 1] : r.getBoundingClientRect();
-    HL.showAt(rect, `<button data-act="add">🖍 Đánh dấu</button><button data-act="note">+ Ghi chú</button>`);
+    HL.showAt(rect, `<button data-act="add" title="Phím tắt: H">🖍 Đánh dấu</button><button data-act="note">+ Ghi chú</button>`);
   },
 
   toast(msg) {
@@ -237,6 +237,21 @@ const HL = {
     });
     window.addEventListener('scroll', () => { if (HL.ui && HL.ui.style.display !== 'none' && HL.ui.querySelector('[data-act="del"]')) HL.hideUi(); }, { passive: true });
     document.addEventListener('mousedown', e => { if (HL.ui && !HL.ui.contains(e.target) && !e.target.closest('mark.hl')) HL.hideUi(); });
+    // Dự phòng: phím H, hoặc bấm nút 🖍 trên thanh trên khi đang bôi đen
+    document.addEventListener('keydown', e => {
+      if (e.ctrlKey || e.metaKey || e.altKey || (e.key !== 'h' && e.key !== 'H')) return;
+      if (e.target.closest && e.target.closest('input, textarea, select, [contenteditable]')) return;
+      const sel = window.getSelection();
+      if (sel && !sel.isCollapsed && HL.lesson !== 'highlights') { e.preventDefault(); HL.add(''); }
+    });
+    const cnt = document.getElementById('hlCount');
+    if (cnt) {
+      cnt.addEventListener('mousedown', e => { if (!window.getSelection().isCollapsed) e.preventDefault(); });
+      cnt.addEventListener('click', e => {
+        const sel = window.getSelection();
+        if (sel && !sel.isCollapsed && HL.lesson !== 'highlights' && root.contains(sel.anchorNode)) { e.preventDefault(); HL.add(''); }
+      });
+    }
     HL.updateCount();
   },
 };
@@ -246,7 +261,7 @@ if (typeof document !== 'undefined' && document.getElementById && document.creat
 /* ---------- trang danh sách ---------- */
 lesson({
   id: 'highlights', group: 'Ôn nhanh', title: 'Đã đánh dấu', noProgress: true,
-  lead: 'Bôi đen một đoạn chữ bất kỳ trong bài (trên điện thoại: nhấn giữ rồi kéo) và bấm 🖍 Đánh dấu. Mọi đoạn đã đánh dấu được gom ở đây, bấm để quay lại đúng chỗ. Dữ liệu lưu trong trình duyệt này: máy tính và điện thoại có danh sách riêng.',
+  lead: 'Bôi đen một đoạn chữ bất kỳ trong bài (trên điện thoại: nhấn giữ rồi kéo) và bấm 🖍 Đánh dấu (hoặc nhấn phím H). Mọi đoạn đã đánh dấu được gom ở đây, bấm để quay lại đúng chỗ. Dữ liệu lưu trong trình duyệt này: máy tính và điện thoại có danh sách riêng.',
   html: () => {
     const list = HL.all();
     if (!list.length) return `<div class="hl-empty">Chưa có đoạn nào được đánh dấu.<br><span class="muted">Mở một bài bất kỳ, bôi đen câu muốn nhớ, rồi bấm <b>🖍 Đánh dấu</b> (hoặc <b>+ Ghi chú</b> để kèm lời nhắc).</span></div>`;
